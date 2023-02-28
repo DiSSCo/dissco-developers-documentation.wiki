@@ -1,13 +1,63 @@
-# Persistent Identifier Records (PID Records)
+# Persistent Identifier Records (PID  Record)
 
+The PID Record data model describes what attributes are required for different FDO Types. Development of the PID Record data model is ongoing.
 
-# Open Data Specimen (OpenDS)
-* 
+## Types of PIDs in DiSSCo
+DiSSCo will use two kinds of PIDs: Handles and DOIs (Digital Object Identifiers). Both use the Handle System as a resolver, but DOIs adhere to an additional regulatory framework overseen by the [DOI Foundation](https://www.doi.org/) that ensures provenance. For simple objects, such as annotations, a Handle will be sufficient. For more complex objects, like media objects or Digital Extended Specimens, 
+
+## Attributes 
+
+The data model is cumulative, i.e. all records share a basic "kernel" of atttributes; more complex Types will have additional, relevant attributes. 
+
+**PID Kernel**
+
+All objects within DiSSCo will have these attributes. Objects with only these attributes are simple enough to only require Handles as PIDs (e.g. annotations). 
+
+Example attributes: issueDate, pidIssuer, digitalObjectType
+
+**DOI Model**
+
+This level includes all attributes in the PID Kernel, plus additional information that aligns with the DOI Foundation's data model.
+
+Example attributes: referentDoiName, referent
+
+**Media Object**
+
+All attributes in the DOI model, plus additional attributes for photographs, videos, audio files, and other supplementary media. 
+
+Example attributes: mediaHash, mediaUrl
+
+**Digital Specimen**
+
+All attributes in the DOI model, plus additional attributes for Digital Extended Specimens. 
+
+Example attributes: specimenHost, physicalIdentifier
+
+**Subtypes**
+
+There is ongoing discussion on whether or not to implement subtypes of Digital Specimens (e.g. botany specimen, mineral specimen, etc). This is not currently part of the FDO model. 
+
+# Open Data Specimen (openDS)
+
+[GitHub](https://github.com/DiSSCo/openDS)
+
+DiSSCo will use openDS for its datamodels. The Digital Specimen is the core data model defining the abstraction to encapsulate "everything about" a physical specimen. OpenDS provides concepts and "logic" to express a Digital Specimen, but also media, organization types etc. Development of openDS is ongoing. 
+
+The openDS data model relates to other important structures, standards and initiatives in the wider world, as well as to information science in different domains of scientific discourse. [Positioning openDS in the landscape](https://github.com/DiSSCo/openDS/blob/master/positioning-opends.md) is one of the first and most important steps in development of the specification. Making sure that everyone likely to make use of the model agrees on this is essential to progress.
+
+openDS consists of three principal and interrelated components, as follows:
+
+* The openDS data model. Read the [introduction to the openDS data model](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.
+* The Ontology for open Digital Specimens (ODS). Read the [introduction to the ODS ontology](https://github.com/DiSSCo/openDS/blob/master/ods-ontology/ods-ont-intro.md); 
+* The openDS Application Programming Interface (API). Read the [introduction to the openDS API](https://github.com/DiSSCo/openDS/blob/master/api-spec/api-intro.md).
+
 
 # Minimum Information about a Specimen (MIDS)
 [GitHub](https://github.com/tdwg/)
 
 MIDS is a standard currently being developed by TDWG. DiSSCo uses MIDS to assess "completeness" of a Digital Specimen. 
+
+From TDWG:
 
 The term ‘digitization’ is understood diversely in the natural history collections community. It can mean, for example: creating database records (of various extents); making images of collections containers, specimens and/or their label(s); a level of data capture; and more recently, semantic enrichment of data, and notions of ‘born digital’/’digital by default’. From one digitization initiative to another, the outputs can vary widely because aims, practices and procedures vary across different collection types and institutions. Thus, when a curator, collections manager or scientist talks of something being digitized it is not apparent in an objective way what is meant. Nor is it apparent what ‘sufficient digitization’ means and when (if at all) digitization is complete.
 
