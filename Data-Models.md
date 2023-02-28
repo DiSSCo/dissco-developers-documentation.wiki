@@ -12,26 +12,22 @@ The data model is cumulative, i.e. all records share a basic "kernel" of atttrib
 **PID Kernel**
 
 All objects within DiSSCo will have these attributes. Objects with only these attributes are simple enough to only require Handles as PIDs (e.g. annotations). 
-
-Example attributes: issueDate, pidIssuer, digitalObjectType
+* Example attributes: issueDate, pidIssuer, digitalObjectType
 
 **DOI Model**
 
 This level includes all attributes in the PID Kernel, plus additional information that aligns with the DOI Foundation's data model.
-
-Example attributes: referentDoiName, referent
+* Example attributes: referentDoiName, referent
 
 **Media Object**
 
 All attributes in the DOI model, plus additional attributes for photographs, videos, audio files, and other supplementary media. 
-
-Example attributes: mediaHash, mediaUrl
+* Example attributes: mediaHash, mediaUrl
 
 **Digital Specimen**
 
 All attributes in the DOI model, plus additional attributes for Digital Extended Specimens. 
-
-Example attributes: specimenHost, physicalIdentifier
+* Example attributes: specimenHost, physicalIdentifier
 
 **Subtypes**
 
