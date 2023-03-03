@@ -1,0 +1,1 @@
+The DiSSCo data infrastructure is an implementation of Digital Specimen architecture (DSArch) for its core services together with end-user services that connect with these core services. An overview is given in the picture below:![DSArch overview](https://drive.google.com/file/d/1ad6rG8R3wODoHHCpCLLKihaFSTlaD1Ry/view?usp=share_link)
