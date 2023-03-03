@@ -1,5 +1,3 @@
-# Continuous Integration
-
 ## Development Philosphy
 
 DevOps, which is a conjunction of Development and Operations, aims to reduce the differences between development and operations teams. It is built on the philosophy that one team should be able to build, maintain and improve the application with minimal reliance on outside expertise. This means that DevOps developers should not only know how to create code but also how to run their own code, monitor it, and know how to act if something goes wrong.
