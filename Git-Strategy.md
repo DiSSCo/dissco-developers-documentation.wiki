@@ -49,6 +49,14 @@ A standard README file could include:
 * Usable parameters
 * How to install
 
+### Branch Protection
+We protect the main branch so no non-authorised merges can take place. We force each merge to go through the Peer Review process described in this document. The following branch policies are active.
+- At least 1 approval is necessary
+- We dismiss stale pull requests approvals when new commits are pushed. Change in the code will require a new review
+- We require the following status checks before merging:
+  - SonarCloud Code Analysis
+- Conversation needs to be resoluted before pull request can be merged
+
 ## GitHub Desktop
 GitHub Desktop is an application you can install on your local system and lets you create commits with ease. Due to the visual text editor, writing commits is much less of a pain than the terminal equivalent. Furthermore, GitHub Desktop will allow you to look into your commit history, see changes to files and push your commits to your working branch. There is unofficial support for a Linux version of GitHub desktop [here](https://gist.github.com/berkorbay/6feda478a00b0432d13f1fc0a50467f1). 
 
