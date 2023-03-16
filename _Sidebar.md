@@ -11,3 +11,4 @@ Navigation
   - [Architecture overview](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Architecture-Overview)
   - [Core Services and End-User Services](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Core-Services-and-End-User-Services)  
   - [Data Models](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Models)
+  - [Data Storage Solutions](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Storage-Solutions)
