@@ -4,12 +4,17 @@ Each has been picked for their particular strengths and abilities.
 We try to use industry-standard open source technologies which follow general principles.
 This should enable us to change the particular tooling when we feel there is a better solution available.
 In general, we distinguished three types of data within DiSSCo:
+- **Identifiers** -> These are Persistent Identifiers (PIDs). DiSSCo stores identifiers for all non DOI objects within its own infrastructure. These so-called Handles provide a unique identifier as well as metadata about the identifier.
 - **Active data** -> Data that is actively used by the user, whether man or machine. The user can only act on the latest version of the data. These changes need to be fast, atomic, and consistent. When a user adds change the object this change should be immediate, timing is of importance.
 - **Indexed data** -> To provide full search capabilities we need to index the active data. Users will then be able to search on particular fields or through the whole object. As we need to limit the amount of fields indexed we will only index the harmonized fields.
 - **Event data** -> This is historic data. The events provide information about the previous version and what changes were made and by whom to come to the current version. Event data are immutable and provide limited ways to search through it.
 
 Each of these three different types of storage requires different solutions. 
 In the next sections we will go over the choices that have been made.
+## Identifiers
+For the storage of identifiers we are limited to the functionality provided by the Local Handle Server (LHS).
+The LHS provide information for PID resolution and ensures that the request through different resolution providers ([hdl](http://hdl.handle.net/) or [doi](https://www.doi.org/)) will end up at DiSSCo. This handle server by default stores its data on disk. However, due to limitations in the API (no batch functionality) we switched to a solution which uses a relational database as storage. This means that all identifier records are stored in a [PostgreSQL](https://www.postgresql.org/) relational database. Each field in the FDO record results in a row in the database. This is not our ideal solution but helps to get high performance of our services, which directly insert in the database. 
+
 ## Active data
 For active data we have chosen for a relational database solution with as implementation [PostgreSQL](https://www.postgresql.org/).
 A relational database is fully atomicity, consistency, isolation, and durability (ACID) which means we can build on safe and persistent data.
