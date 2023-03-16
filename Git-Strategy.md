@@ -50,7 +50,7 @@ A standard README file could include:
 * How to install
 
 ### Branch Protection
-We protect the main branch so no non-authorised merges can take place. We force each merge to go through the Peer Review process described in this document. The following branch policies are active.
+We protect the main branch so no non-authorised merges can take place. We force each merge to go through the Peer Review process described in this document. Be aware that only user with `Admin` role can add/change branch protection. The following branch policies are active.
 - At least 1 approval is necessary
 - We dismiss stale pull requests approvals when new commits are pushed. Change in the code will require a new review
 - We require the following status checks before merging:
