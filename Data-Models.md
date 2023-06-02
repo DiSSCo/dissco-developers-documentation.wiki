@@ -1,6 +1,11 @@
-# Persistent Identifier Records (PID  Record)
+# FAIR Digital Object Records (FDO Record)
 
-The PID Record data model describes what attributes are required for different FDO Types. Development of the PID Record data model is ongoing.
+DiSSCo uses Persistent Identifiers (PIDs) for its digital objects, including Digital Specimens. A PID consists of at least two pieces of information: the name (i.e. the identifier string) and the location of the object. 
+
+In addition to the location of the referenced object, FDO Records contain structured metadata that describes the attributes and characteristics of the resource associated with the PID. The FDO Record is similar to the Persistent Identifier (PID) Record idea proposed by RDA, but the term FDO Record is used to “highlight that there could be possible [implementations] of FDO without explicitly relying on the attributes stored in a PID record”. 
+
+Different FDO Types will have different FDO Records. The FDO Record data model describes what attributes are required each Type of FDO Record. Development of the FDO Record data model is ongoing.
+
 
 ## Types of PIDs in DiSSCo
 DiSSCo will use two kinds of PIDs: Handles and DOIs (Digital Object Identifiers). Both use the Handle System as a resolver, but DOIs adhere to an additional regulatory framework overseen by the [DOI Foundation](https://www.doi.org/) that ensures provenance. For simple objects, such as annotations, a Handle will be sufficient. For more complex objects, like media objects or Digital Extended Specimens, 
@@ -24,7 +29,7 @@ This level includes all attributes in the PID Kernel, plus additional informatio
 All attributes in the DOI model, plus additional attributes for photographs, videos, audio files, and other supplementary media. 
 * Example attributes: mediaHash, mediaUrl
 
-**Digital Specimen**
+**Digital Extended Specimen**
 
 All attributes in the DOI model, plus additional attributes for Digital Extended Specimens. 
 * Example attributes: specimenHost, physicalIdentifier
