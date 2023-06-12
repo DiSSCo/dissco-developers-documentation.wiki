@@ -17,3 +17,12 @@ It provides a dashboard on which we can monitor the state of our resources and t
 For a full Continuous Deployment we can configure ArgoCD to automatically synchronise with the repository on any change.
 However, in a production setting more control might be necessary. 
 We can also disable automatic synchronisation and keep this a manual actions by one of the administrators.
+
+# Changing the configuration
+Changing the configuration of a deployment is similar to change a piece of code.
+1. Check-out the dissco-core-deployment repository
+2. Make the required changes to the deployment files
+3. Create a pull request with your changes
+4. Get your colleagues to accept your pull request
+5. Merge the changes to the `main` branch
+6. If automatic synchronisation is enabled, you should now see your change on the cluster. If automatic synchronisation is disabled, you can now go to the ArgoCD portal and force a sync
