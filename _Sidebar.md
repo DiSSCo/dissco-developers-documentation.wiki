@@ -5,6 +5,7 @@ Navigation
 - Development Methods
   - [Agile Development](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Agile-Development)
   - [Continuous Integration Workflow](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Continuous-Integration-workflow)
+  - [Continuous Deployment Workflow](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Continuous-Deployment-workflow)
   - [GIT Strategy](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Git-Strategy)
   - [Containerized Deployment on AWS](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Containerized-Deployment-on-Amazon-Web-Services)
 - Architecture
