@@ -9,6 +9,7 @@ Navigation
   - [Containerized Deployment on AWS](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Containerized-Deployment-on-Amazon-Web-Services)
 - Architecture
   - [Architecture overview](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Architecture-Overview)
+  - [Network management](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Network-management)
   - [Core Services and End-User Services](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Core-Services-and-End-User-Services)  
   - [Data Models](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Models)
   - [Data Storage Solutions](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Storage-Solutions)
