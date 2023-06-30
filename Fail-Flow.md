@@ -12,7 +12,7 @@ ElasticSearch can either fail partially or completely. In the event of a partial
 
 # Creating Resources
 
-[[https://github.com/DiSSCo/dissco-developers-documentation/blob/main/images/processingServiceErrorFlow-Create.png|Error flow for creating resources]]
+[[https://github.com/DiSSCo/dissco-developers-documentation/blob/main/images/Error-Flow-Create.png|Error flow for creating resources]]
 
 # Updating Resources 
 
