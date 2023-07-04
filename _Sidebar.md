@@ -14,3 +14,5 @@ Navigation
   - [Core Services and End-User Services](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Core-Services-and-End-User-Services)  
   - [Data Models](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Models)
   - [Data Storage Solutions](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Storage-Solutions)
+- Persistent Identifiers 
+  - [PID Lifecycle](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Digital-Specimen-PID-LifeCycle)
