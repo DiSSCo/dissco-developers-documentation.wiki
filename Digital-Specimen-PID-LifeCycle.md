@@ -43,9 +43,10 @@ Reserved status means that the PID is generated but it does not resolve. The use
 Minimum FDO Record for **Reserved** PID 
 
 1. HS_ADMIN value 
-2. pidIssuer 
-3. pidStatus
-4. reservingInstitution (new element) 
+2. creationDate
+3. pidIssuer 
+4. pidStatus
+5. issuedForAgent
 
 Policy: Can Reserved PIDs be deleted?  
 
@@ -58,18 +59,18 @@ Policy: Can Draft PIDs be deleted?
  
 Minimum FDO Record for **Active** PID 
 
-fdoProfile
-digitalObjectType
-digitalObjectName
-pid
-pidIssuer
-pidIssuerName
-issuedForAgent
-issuedForAgentName
-pidRecordIssueDate
-pidRecordIssueNumber
-structuralType
-pidStatus
+- fdoProfile
+- digitalObjectType
+- digitalObjectName
+- pid
+- pidIssuer
+- pidIssuerName
+- issuedForAgent
+- issuedForAgentName
+- pidRecordIssueDate
+- pidRecordIssueNumber
+- structuralType
+- pidStatus
 
 Active PIDs cannot be deleted. 
 
