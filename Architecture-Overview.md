@@ -1,1 +1,4 @@
 The DiSSCo data infrastructure is an implementation of Digital Specimen architecture (DSArch) for its core services together with end-user services that connect with these core services. An overview is given in the picture below with core services in green and end-user services in blue:![DSArch overview](https://github.com/DiSSCo/dissco-developers-documentation/blob/main/ds_arch_high_res.png)
+
+
+The DiSSCo infrastructure is hosted on AWS and provisioned through Terraform, an Infrastructure as Code tool. The infrastructure code is stored in its own [repository](https://github.com/DiSSCo/dissco-core-infrastructure). It is deployed through [Kubernetes](https://kubernetes.io/), and the deployment code is stored in a separate [repository](https://kubernetes.io/).
