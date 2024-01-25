@@ -16,3 +16,5 @@ Navigation
   - [Data Storage Solutions](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Storage-Solutions)
 - Persistent Identifiers 
   - [PID Lifecycle](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Digital-Specimen-PID-LifeCycle)
+- Release Management
+  - [Acceptance Release](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Acceptance-Release-checklist)
