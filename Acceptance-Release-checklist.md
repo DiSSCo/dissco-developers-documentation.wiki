@@ -38,9 +38,21 @@ After the port is opened, you can log in through MongoDB Compass.
 Or through CML through a pod on the network, as explained in the Installation guide.
 
 **_(Database changed)_ Database update**
+We can now deploy any database changes.
+We are not yet using a database migration tool like Flyway or Liquibase as this needs to be done by hand.
+Deploy all changes to the database which should be available as SQL statements in the [deployment repository](https://github.com/DiSSCo/dissco-core-deployment/tree/main/database)
 
 **_(Database changed)_ Elastic update**
+Deploy the latest version or update the existing mapping.
+Statements should be available as commands in the [deployment repository](https://github.com/DiSSCo/dissco-core-deployment/tree/main/elastic-schemas)
 
 - Update deployment files
+Update all the deployment files which are needed to deploy during the release.
+Keep an eye out for new or changed environmental variables.
+Also keep an eye out for new Secrets which need to be added.
+A PR can be made so that others can review the changes.
+**Be Aware** that when the PR is merged this will kick of ArgoCD and will start the actual deployment of these files on k8s.
 
 **_(Breaking release)_ Ingest data**
+When there were breaking changes in the release we might need to reingest the data.
+This ensures that all the data adheres to the new data model.
