@@ -1,4 +1,4 @@
-**Thank you for your interest. This document is still a work in progress. If you are interested in adapting an existing service for DiSSCo, please reach out to the team directly.**
+# **Thank you for your interest. This document is still a work in progress. If you are interested in adapting an existing service for DiSSCo, please reach out to the team directly.**
 
 ## Introduction
 
