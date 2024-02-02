@@ -91,3 +91,5 @@ If provided, the field "batchMetadata" must include exactly one field in JSON Pa
 
 **It is the responsibility of the MAS provider to ensure accuracy in the batch metadata.** We currently only support a single field in the batchMetadata field. If a MAS derives its result based on multiple fields, it is not possible to utilize batching. 
 
+Batching can only be done if the MAS sends annotations of one Type of object in one event - either Digital Specimens OR Media Objects. 
+
