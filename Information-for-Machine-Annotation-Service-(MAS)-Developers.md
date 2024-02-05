@@ -41,7 +41,7 @@ Digital Specimens and Annotations are implemented using the openDS data model. M
 
 ## Annotation Pipeline
 
-DiSSCo communicates with MASs via a Kakfka queue. A user schedules a MAS through the [DiSSCover plantform](https://sandbox.dissco.tech/), and DiSSCo sends a Kafka message to the appropriate MAS. 
+DiSSCo communicates with MASs via a Kakfka queue. A user schedules a MAS through the [DiSSCover platform](https://sandbox.dissco.tech/), and DiSSCo sends a Kafka message to the appropriate MAS. 
 
 Each scheduled MAS is assigned a jobId, which is included in the Kafka message. This must be returned to DiSSCo unaltered. The kafka message is sent as a JSON in the following structure:
 
@@ -72,7 +72,9 @@ The MAS returns its annotations in the form of an AnnotationEvent, which has the
 }
 ```
 
-Where "jobId" is the unaltered jobId from the triggering Kafka message, "annotations" is a list of one or more annotations adhering to the [annotation data model](https://schemas.dissco.tech/schemas/annotations/0.1.0/annotation.json), and "batchMetadata" is an optional field describing the property used to create the annotation, described in the next section. 
+The json schema for an annotation event can be found [here](https://schemas.dissco.tech/schemas/annotations/0.1.0/annotation-event.json). 
+
+Where "jobId" is the unaltered jobId from the triggering Kafka message, "annotations" is a list of one or more annotations adhering to the [annotation data model for MAS](https://schemas.dissco.tech/schemas/annotations/0.1.0/annotation-for-mas.json), and "batchMetadata" is an optional field describing the property used to create the annotation, described in the next section. 
 
 ### Batching Annotations
 
@@ -80,14 +82,23 @@ A MAS provider has the choice of allowing their service to facilitate batch anno
 
 If a MAS will always return the same output from a given input, it is possible to find all resources that meet that criteria and annotate those with the same annotation. For instance, a MAS that uses `occurrences.location.locality` to annotate the field `occurrences.location.georeference`, as is the case for the [Mindat Georeferencing MAS](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/mindat-georeferencing). 
 
-If provided, the field "batchMetadata" must include exactly one field in JSON Path dot notation and the value of that field the MAS used to calculate its result. 
-
+More than one such object can be in the batchMetadata list.
 
 ```
-{
-    "digitalSpecimenWrapper.occurrences[1].location.georeference.dwc:decimalLatitude":52.3676
-}
+[
+  {
+    "placeInBatch":"1",
+    "inputField":"digitalSpecimenWrapper.occurrences[1].location.georeference.dwc:decimalLatitude",
+    "inputValue":"111"
+  }
+]
 ```
+
+
+placeInBatch: int, indicates which annotation this batch metadata corresponds to. There MUST be a corresponding "placeInBatch" value in one annotation in the event. If more than one annotations have the same placeInBatch value, only the first annotation will be used.
+inputField: full JsonPath of the field used to generate MAS annotation, in dot notation. Indexes may be omitted. If they are provided, they are
+inputValue: value stored at the given jsonPath. This MUST be the only value the MAS used to generate the annotation with the provided placeInBatch value.
+
 
 **It is the responsibility of the MAS provider to ensure accuracy in the batch metadata.** We currently only support a single field in the batchMetadata field. If a MAS derives its result based on multiple fields, it is not possible to utilize batching. 
 
