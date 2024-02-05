@@ -82,7 +82,7 @@ A MAS provider has the choice of allowing their service to facilitate batch anno
 
 If a MAS will always return the same output from a given input, it is possible to find all resources that meet that criteria and annotate those with the same annotation. For instance, a MAS that uses `occurrences.location.locality` to annotate the field `occurrences.location.georeference`, as is the case for the [Mindat Georeferencing MAS](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/mindat-georeferencing). 
 
-More than one such object can be in the batchMetadata list.
+More than one such object can be in the batchMetadata list. There must be an annotation with the corresponding "placeInBatch" value. 
 
 ```
 [
@@ -95,9 +95,9 @@ More than one such object can be in the batchMetadata list.
 ```
 
 
-placeInBatch: int, indicates which annotation this batch metadata corresponds to. There MUST be a corresponding "placeInBatch" value in one annotation in the event. If more than one annotations have the same placeInBatch value, only the first annotation will be used.
-inputField: full JsonPath of the field used to generate MAS annotation, in dot notation. Indexes may be omitted. If they are provided, they are
-inputValue: value stored at the given jsonPath. This MUST be the only value the MAS used to generate the annotation with the provided placeInBatch value.
+**placeInBatch**: int, indicates which annotation this batch metadata corresponds to. There MUST be a corresponding "placeInBatch" value in one annotation in the event. If more than one annotations have the same placeInBatch value, only the first annotation will be used.
+**inputField**: full JsonPath of the field used to generate MAS annotation, in dot notation. Indexes may be omitted. If they are provided, they are
+**inputValue**: value stored at the given jsonPath. This MUST be the only value the MAS used to generate the annotation with the provided placeInBatch value.
 
 
 **It is the responsibility of the MAS provider to ensure accuracy in the batch metadata.** We currently only support a single field in the batchMetadata field. If a MAS derives its result based on multiple fields, it is not possible to utilize batching. 
