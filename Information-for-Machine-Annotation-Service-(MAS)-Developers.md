@@ -96,7 +96,9 @@ More than one such object can be in the batchMetadata list. There must be an ann
 
 
 **placeInBatch**: int, indicates which annotation this batch metadata corresponds to. There MUST be a corresponding "placeInBatch" value in one annotation in the event. If more than one annotations have the same placeInBatch value, only the first annotation will be used.
+
 **inputField**: full JsonPath of the field used to generate MAS annotation, in dot notation. Indexes may be omitted. If they are provided, they are
+
 **inputValue**: value stored at the given jsonPath. This MUST be the only value the MAS used to generate the annotation with the provided placeInBatch value.
 
 
