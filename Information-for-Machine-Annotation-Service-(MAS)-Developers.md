@@ -72,9 +72,11 @@ The MAS returns its annotations in the form of an AnnotationEvent, which has the
 }
 ```
 
-The json schema for an annotation event can be found [here](https://schemas.dissco.tech/schemas/annotations/0.1.0/annotation-event.json). 
-
 Where "jobId" is the unaltered jobId from the triggering Kafka message, "annotations" is a list of one or more annotations adhering to the [annotation data model for MAS](https://schemas.dissco.tech/schemas/annotations/0.1.0/annotation-for-mas.json), and "batchMetadata" is an optional field describing the property used to create the annotation, described in the next section. 
+
+The json schema for AnnotationEvent can be found [here](https://schemas.dissco.tech/schemas/annotations/0.1.0/annotation-event.json). 
+
+
 
 ### Batching Annotations
 
