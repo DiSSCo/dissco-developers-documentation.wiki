@@ -1,6 +1,6 @@
 This document is intended as an internal release checklist for core DiSSCo developers. 
 
-## Feb 19, 2024
+**Feb 19, 2024**
 
 Enumeration in the Annotations table has changed, so data must be updated:
 
