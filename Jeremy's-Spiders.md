@@ -9,6 +9,7 @@ Be aware that if the specimen come in from the dwca it will create duplicates as
 For now, we assume that this data will only be added to the acceptance environment.
 
 When the specimens are added (through a dwca) to the production environment we would need to update the DOIs so that they point to the correct specimen in production.
+The newly generated DOIs on production would need to be tombstoned so that we don't have two DOIs for the same specimen.
 The following acceptance specimens need to be updates:
 
 SANDBOX/G0G-G7D-N5J
