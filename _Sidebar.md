@@ -20,3 +20,5 @@ Navigation
   - [Acceptance Release](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Acceptance-Release-checklist)
 - Information for Third Parties
   - [Information for MAS Developers](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Information-for-Machine-Annotation-Service-(MAS)-Developers)
+- Other
+  - [Jeremy's spiders](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Jeremy's-Spiders)
