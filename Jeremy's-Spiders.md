@@ -1,0 +1,38 @@
+For the BiCIKL project, we added 23 specimens manually to the acceptance environment.
+These specimens have been made based on this file:
+https://docs.google.com/spreadsheets/d/1BmFMikOzYY-PHI8psmxSHUjRwtdu5EhC/edit?usp=sharing&ouid=105809641503689628806&rtpof=true&sd=true
+
+As the specimen were not part of a dwca nor had a unique physical specimen identifier, we create a normalised physical specimen identifier.
+We use the handle for manual ingestion for the test env `SANDBOX/NEQ-EVW-69Y`.
+Be aware that if the specimen come in from the dwca it will create duplicates as these will either have global physical specimen identifiers or has a different source system, creating different local physical specimen identifiers.
+
+For now, we assume that this data will only be added to the acceptance environment.
+
+When the specimens are added (through a dwca) to the production environment we would need to update the DOIs so that they point to the correct specimen in production.
+The following acceptance specimens need to be updates:
+
+SANDBOX/G0G-G7D-N5J
+SANDBOX/PER-LNE-HEW
+SANDBOX/HS2-8W8-F23
+SANDBOX/SGZ-EFZ-VRK
+SANDBOX/67X-9R9-YCM
+SANDBOX/6H9-R1R-330
+SANDBOX/WL8-0R1-42B
+SANDBOX/VYQ-YW1-AGE
+SANDBOX/Z2J-WMP-FDH
+SANDBOX/B59-03B-FWV
+SANDBOX/SVV-BR5-KGE
+SANDBOX/5SG-PLB-MHT
+SANDBOX/85R-G3E-4M0
+SANDBOX/7WH-VHP-M1K
+SANDBOX/1CE-SXA-2BC
+SANDBOX/0RA-FVV-2DL
+SANDBOX/SZV-FJV-MRM
+SANDBOX/FEE-JQY-GA4
+SANDBOX/C69-M7K-VWC
+SANDBOX/3NW-1BX-8BK
+SANDBOX/M42-Z4P-DRD
+SANDBOX/5MR-J6N-26M
+SANDBOX/Q6C-91C-BS5
+SANDBOX/MDR-6FG-49E
+
