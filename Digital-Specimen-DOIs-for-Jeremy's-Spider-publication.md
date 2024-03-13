@@ -1,16 +1,16 @@
-For the BiCIKL project, we added 24 specimens manually to the acceptance environment.
-These specimens have been made based on this file:
-https://docs.google.com/spreadsheets/d/1BmFMikOzYY-PHI8psmxSHUjRwtdu5EhC/edit?usp=sharing&ouid=105809641503689628806&rtpof=true&sd=true
+For the BiCIKL project, we added 24 digital specimens manually to the acceptance environment (https://sandbox.dissco.tech) so that these can get a DOI and be cited with their Digital Specimen DOI in a publication made by Jeremy Miller. These represent spider specimens from the Manchester Museum (University of Manchester).
 
-As the specimen were not part of a dwca nor had a unique physical specimen identifier, we create a normalised physical specimen identifier.
-We use the handle for manual ingestion for the test env `SANDBOX/NEQ-EVW-69Y`.
-Be aware that if the specimen come in from the dwca it will create duplicates as these will either have global physical specimen identifiers or has a different source system, creating different local physical specimen identifiers.
+These digital specimens have been created based on this file:
+https://docs.google.com/spreadsheets/d/1BmFMikOzYY-PHI8psmxSHUjRwtdu5EhC/edit?usp=sharing&ouid=105809641503689628806&rtpof=true&sd=true
+This specimen data was entered from labels of specimens on loan and not part of a published Darwin Core Archive (DWCA) nor had a globally unique physical specimen identifier. We therefore created a normalised, globally unique physical specimen identifier by adding a suffix to the catalog/accession numbers on the labels. We assumed that these were the numbers starting with 'CM '. For the suffix We used a Handle (PID) we created as reference for manual ingestion for the DiSSCo Sandbox environment: `SANDBOX/NEQ-EVW-69Y`.
+
+Remark: if specimen data for these specimens in the future is ingested through a DWCA then it will create duplicates as these will either have global physical specimen identifiers or have a suffix for the source system which will be different from the suffix used here for manual ingestion. Since that will create a different globally unique physical specimen identifier, it will get a new DOI.
 
 For now, we assume that this data will only be added to the acceptance environment.
 
-When the specimens are added (through a dwca) to the production environment we would need to update the DOIs so that they point to the correct specimen in production.
-The newly generated DOIs on production would need to be tombstoned so that we don't have two DOIs for the same specimen.
-The following acceptance specimens need to be updates:
+When the specimens are added (from a DWCA) to the production environment we aim to update the DOIs so that they point to the correct digital specimen in the production environment.
+The newly generated duplicate DOIs on production will be tombstoned so that we don't have two DOIs for the same digital specimen.
+The following digital specimens in the acceptance environment need to be updated:
 
 * SANDBOX/G0G-G7D-N5J
 * SANDBOX/PER-LNE-HEW
