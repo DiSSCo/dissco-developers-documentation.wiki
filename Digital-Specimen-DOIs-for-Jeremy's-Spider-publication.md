@@ -10,7 +10,7 @@ For now, we assume that this data will only be added to the acceptance environme
 
 When the specimens are added (from a DWCA) to the production environment we aim to update the DOIs so that they point to the correct digital specimen in the production environment.
 The newly generated duplicate DOIs on production will be tombstoned so that we don't have two DOIs for the same digital specimen.
-The following digital specimens in the acceptance environment need to be updated:
+The following digital specimens in the acceptance environment need to be updated in the future:
 
 * SANDBOX/G0G-G7D-N5J
 * SANDBOX/PER-LNE-HEW
