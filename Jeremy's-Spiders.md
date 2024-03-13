@@ -1,4 +1,4 @@
-For the BiCIKL project, we added 23 specimens manually to the acceptance environment.
+For the BiCIKL project, we added 24 specimens manually to the acceptance environment.
 These specimens have been made based on this file:
 https://docs.google.com/spreadsheets/d/1BmFMikOzYY-PHI8psmxSHUjRwtdu5EhC/edit?usp=sharing&ouid=105809641503689628806&rtpof=true&sd=true
 
