@@ -21,4 +21,4 @@ Navigation
 - Information for Third Parties
   - [Information for MAS Developers](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Information-for-Machine-Annotation-Service-(MAS)-Developers)
 - Other
-  - [spider publication DOIs](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Jeremy's-Spiders)
+  - [spider publication DOIs](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Digital-Specimen-DOIs-for-Jeremy's-Spider-publication)
