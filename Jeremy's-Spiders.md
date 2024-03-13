@@ -38,27 +38,27 @@ The following acceptance specimens need to be updates:
 * SANDBOX/MDR-6FG-49E
 
 ## DOIs
-https://doi.org/10.3535/M42-Z4P-DRD	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/M42-Z4P-DRD
-https://doi.org/10.3535/1CE-SXA-2BC	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/1CE-SXA-2BC
-https://doi.org/10.3535/SVV-BR5-KGE	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/SVV-BR5-KGE
-https://doi.org/10.3535/3NW-1BX-8BK	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/3NW-1BX-8BK
-https://doi.org/10.3535/7WH-VHP-M1K	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/7WH-VHP-M1K
-https://doi.org/10.3535/B59-03B-FWV	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/B59-03B-FWV
-https://doi.org/10.3535/C69-M7K-VWC	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/C69-M7K-VWC
-https://doi.org/10.3535/6H9-R1R-330	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/6H9-R1R-330
-https://doi.org/10.3535/85R-G3E-4M0	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/85R-G3E-4M0
-https://doi.org/10.3535/FEE-JQY-GA4	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/FEE-JQY-GA4
-https://doi.org/10.3535/0RA-FVV-2DL	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/0RA-FVV-2DL
-https://doi.org/10.3535/Z2J-WMP-FDH	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/Z2J-WMP-FDH
-https://doi.org/10.3535/SGZ-EFZ-VRK	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/SGZ-EFZ-VRK
-https://doi.org/10.3535/67X-9R9-YCM	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/67X-9R9-YCM
-https://doi.org/10.3535/MDR-6FG-49E	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/MDR-6FG-49E
-https://doi.org/10.3535/WL8-0R1-42B	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/WL8-0R1-42B
-https://doi.org/10.3535/5SG-PLB-MHT	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/5SG-PLB-MHT
-https://doi.org/10.3535/SZV-FJV-MRM	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/SZV-FJV-MRM
-https://doi.org/10.3535/5MR-J6N-26M	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/5MR-J6N-26M
-https://doi.org/10.3535/Q6C-91C-BS5	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/Q6C-91C-BS5
-https://doi.org/10.3535/VYQ-YW1-AGE	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/VYQ-YW1-AGE
-https://doi.org/10.3535/G0G-G7D-N5J	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/G0G-G7D-N5J
-https://doi.org/10.3535/PER-LNE-HEW	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/PER-LNE-HEW
-https://doi.org/10.3535/HS2-8W8-F23	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/HS2-8W8-F23
+* https://doi.org/10.3535/M42-Z4P-DRD	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/M42-Z4P-DRD
+* https://doi.org/10.3535/1CE-SXA-2BC	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/1CE-SXA-2BC
+* https://doi.org/10.3535/SVV-BR5-KGE	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/SVV-BR5-KGE
+* https://doi.org/10.3535/3NW-1BX-8BK	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/3NW-1BX-8BK
+* https://doi.org/10.3535/7WH-VHP-M1K	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/7WH-VHP-M1K
+* https://doi.org/10.3535/B59-03B-FWV	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/B59-03B-FWV
+* https://doi.org/10.3535/C69-M7K-VWC	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/C69-M7K-VWC
+* https://doi.org/10.3535/6H9-R1R-330	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/6H9-R1R-330
+* https://doi.org/10.3535/85R-G3E-4M0	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/85R-G3E-4M0
+* https://doi.org/10.3535/FEE-JQY-GA4	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/FEE-JQY-GA4
+* https://doi.org/10.3535/0RA-FVV-2DL	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/0RA-FVV-2DL
+* https://doi.org/10.3535/Z2J-WMP-FDH	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/Z2J-WMP-FDH
+* https://doi.org/10.3535/SGZ-EFZ-VRK	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/SGZ-EFZ-VRK
+* https://doi.org/10.3535/67X-9R9-YCM	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/67X-9R9-YCM
+* https://doi.org/10.3535/MDR-6FG-49E	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/MDR-6FG-49E
+* https://doi.org/10.3535/WL8-0R1-42B	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/WL8-0R1-42B
+* https://doi.org/10.3535/5SG-PLB-MHT	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/5SG-PLB-MHT
+* https://doi.org/10.3535/SZV-FJV-MRM	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/SZV-FJV-MRM
+* https://doi.org/10.3535/5MR-J6N-26M	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/5MR-J6N-26M
+* https://doi.org/10.3535/Q6C-91C-BS5	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/Q6C-91C-BS5
+* https://doi.org/10.3535/VYQ-YW1-AGE	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/VYQ-YW1-AGE
+* https://doi.org/10.3535/G0G-G7D-N5J	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/G0G-G7D-N5J
+* https://doi.org/10.3535/PER-LNE-HEW	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/PER-LNE-HEW
+* https://doi.org/10.3535/HS2-8W8-F23	 -> https://sandbox.dissco.tech/api/v1/specimens/SANDBOX/HS2-8W8-F23
