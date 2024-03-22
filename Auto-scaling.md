@@ -17,7 +17,7 @@ The automated scaling of the cluster contains two components:
 
 ## Application scaling
 For scaling the application we use a tool called Kubernetes [Event Driven Architecture (KEDA)](https://keda.sh/).
-KEDA provides a simple tool uses so called "Scalers" to check if an application needs to be run and how many instances are required.
+KEDA provides a simple tool uses so-called "Scalers" to check if an application needs to be run and how many instances are required.
 Within DiSSCo we use it in combination with [Kafka](https://kafka.apache.org/), an event streaming platform.
 In most instances, KEDA will check a Kafka topic to see if there are any messages.
 If there are no messages, it will scale the consuming application to 0 instances.
@@ -34,7 +34,7 @@ An example of a KEDA Scaler can be found for example in the [digital-specimen-pr
 Besides scaling the application we also need to automatically scale the underlying infrastructure, the virtual machines supporting our cluster.
 Application can scale down to 0 but if the machines keep running we won't reap the benefits.
 To automatically scale the infrastructure, we use [Karpenter](https://karpenter.sh/).
-Karpenter continously checks if there are application that doesn't fit the cluster.
+Karpenter continously checks if there are applications that doesn't fit the cluster.
 It does this based on the resource requests of the application.
 Each application should have a resources section in the Kubernetes yaml.
 In this section, we can define what the expected resource usage of the application will be.
