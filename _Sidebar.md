@@ -15,6 +15,7 @@ Navigation
   - [Data Models](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Models)
   - [Data Storage Solutions](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Data-Storage-Solutions)
   - [Auto Scaling](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Auto-scaling)
+  - [Centralised Logging and Monitoring](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Centralised-Logging-and-Monitoring)
 - Persistent Identifiers 
   - [PID Lifecycle](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Digital-Specimen-PID-LifeCycle)
 - Release Management
