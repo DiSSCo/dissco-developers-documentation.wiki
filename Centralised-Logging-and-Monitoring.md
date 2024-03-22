@@ -16,14 +16,15 @@ This processor will only apply for applications which has the label `language: j
 Additionally, we added the annotation for the [multiline Filebeat pattern](https://www.elastic.co/guide/en/beats/filebeat/current/multiline-examples.html) to process exceptions correctly.
 
 ## Monitoring
-Collecting monitoring information is done by Metricbeat.
+Collecting monitoring information is done by [Metricbeat](https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-overview.html).
 It is similar to Filebeat but instead of the log lines, Metricbeat collects information about the system.
 It will poll the metrics endpoint and send the information to Elasticsearch.
 In Elasticsearch we can aggregate the data and within Kibana can create dashboards to monitor the system
 
 ## Visualisation
-In Kibana we can monitor the system en create dashboards with the available information from File/Metricbeat.
-Dashboard need to be created and Kibana needs to be a public endpoint maybe with whitelist.
+In [Kibana](https://www.elastic.co/kibana) we can monitor the system en create dashboards with the available information from File/Metricbeat.
+Some default dashboards and visualisations have been created out-of-the-box, such as a dashboard for Traefik.
+A DiSSCo specific dashboard need to be created and Kibana needs to be a public endpoint maybe with whitelist.
 
 ## Alerts
 Alerts to Slack are not part of the community version of Elastic Stack, see [here](https://www.elastic.co/subscriptions).
