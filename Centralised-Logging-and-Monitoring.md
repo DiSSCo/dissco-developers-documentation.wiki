@@ -14,12 +14,14 @@ For Java applications it is a bit more complex as we need our own parser and Jav
 This is why we made added our own Java processor to the filebeat configuration.
 This processor will only apply for applications which has the label `language: java`.
 Additionally, we added the annotation for the [multiline Filebeat pattern](https://www.elastic.co/guide/en/beats/filebeat/current/multiline-examples.html) to process exceptions correctly.
+The current retention for application logs is set in elasticsearch on 7 days to limit the memory impact.
 
 ## Monitoring
 Collecting monitoring information is done by [Metricbeat](https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-overview.html).
 It is similar to Filebeat but instead of the log lines, Metricbeat collects information about the system.
 It will poll the metrics endpoint and send the information to Elasticsearch.
-In Elasticsearch we can aggregate the data and within Kibana can create dashboards to monitor the system
+In Elasticsearch we can aggregate the data and within Kibana can create dashboards to monitor the system.
+The current retention for metrics is set in elasticsearch on 7 days to limit the memory impact.
 
 ## Visualisation
 In [Kibana](https://www.elastic.co/kibana) we can monitor the system en create dashboards with the available information from File/Metricbeat.
