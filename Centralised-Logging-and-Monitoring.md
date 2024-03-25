@@ -26,7 +26,7 @@ The current retention for metrics is set in elasticsearch on 7 days to limit the
 ## Visualisation
 In [Kibana](https://www.elastic.co/kibana) we can monitor the system en create dashboards with the available information from File/Metricbeat.
 Some default dashboards and visualisations have been created out-of-the-box, such as a dashboard for Traefik.
-A DiSSCo specific dashboard need to be created and Kibana needs to be a public endpoint maybe with whitelist.
+A DiSSCo specific dashboard needs to be created and Kibana needs to be a public endpoint maybe with whitelist.
 
 ## Alerts
 Alerts to Slack are not part of the community version of Elastic Stack, see [here](https://www.elastic.co/subscriptions).
