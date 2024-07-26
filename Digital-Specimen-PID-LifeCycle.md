@@ -1,15 +1,23 @@
 
+
 ## DiSSCo Digital Specimen PID LifeCycle 
 
-In our deliverable [D7.1](https://doi.org/10.3897/arphapreprints.e107168), part of the [BiCiKL](https://bicikl-project.eu/) project focusing on developing a pan-European PID system for Digital Specimens, we proposed a concept for managing the lifecycle of Persistent Identifiers (PIDs). This concept is in line with the best practices in scholarly communication and research output PID management.
+In our deliverable [D7.1](https://doi.org/10.3897/arphapreprints.e107168), part of the [BiCiKL](https://bicikl-project.eu/) project focusing on developing a pan-European PID system for Digital Specimens, we proposed a concept for managing the lifecycle of Persistent Identifiers (PIDs). This concept is in line with the best practices in PID management of scholarly communication and other research outputs.
 
->PID lifecycles, similar to data life cycles, are important concepts to accommodate different objects and workflow processes. These life cycles will be recorded as pidStatus in the PID record. For a similar implementation, see DataCite DOI states. Example PID status:
+
+
+>PID lifecycles, similar to data life cycles, are important concepts to accommodate different objects and workflow processes. These life cycles will be recorded as pidStatus in the PID record. 
+
+
+Our current (as of July 2024) PID status implementation: 
+
 
 | PID Status             | Desc | Notes |
 | :---------------- | :------: | ----: |
-| Reserved        |  Reserved status means the PID string is generated but it does not yet resolve.    |  |
 | Draft       |  Draft status means the PID record is not published and findable in the Digital Specimen repository.    |  |
 | Active           | PIDs are registered and indexed in the Digital Specimen repository.   |  |
+| Failed           | Indicates that the PID creation process failed and the PID record was not published.   |  |
+| Tombstone          | Digital object has been tombstoned   |  |
 
 
 ### Happy flow: 
@@ -24,9 +32,12 @@ In our deliverable [D7.1](https://doi.org/10.3897/arphapreprints.e107168), part 
 
 #### Rollback and failure 
 
+We record failed status but there's no PID record publihsed with such status in order not to clutter the system. 
+
 1. Specimen record is ingested. 
-2. PID service is called.
-3. If there are any errors or external failures, we check the status and delete the PID string. 
+2. If ingestion fails downstream, the [handle manager](https://github.com/DiSSCo/handle-manager) removes the PID record from the database. 
+3. This also means that the digital specimen fails to be indexed in Elasticsearch
+4. The handle API deletes the records it created before the records are published, so no failed PIDs are released at all.
 
 #### FDO Record 
 
@@ -36,21 +47,9 @@ FDO Record are metadata inserted into the PID system and it represents a specifi
 
 We need to ensure that the string is not taken to avoid duplication. 
 
-#### Reserved PID 
 
-Reserved status means that the PID is generated but it does not resolve. The use case here is a list of pregenerated IDs that can be supplied to a workflow. 
 
-Minimum FDO Record for **Reserved** PID 
-
-1. HS_ADMIN value 
-2. creationDate
-3. pidIssuer 
-4. pidStatus
-5. issuedForAgent
-
-Policy: Can Reserved PIDs be deleted?  
-
-#### Draft PID 
+#### Draft 
 TODO: Minimum FDO Record for **Draft** PID 
 
 Policy: Can Draft PIDs be deleted? 
@@ -72,17 +71,27 @@ Minimum FDO Record for **Active** PID
 - structuralType
 - pidStatus
 
-Active PIDs cannot be deleted. 
+Active PIDs cannot be deleted. They will be tomstoned 
+
+### Tombstone 
+
+We created a separate digital object (schema)[https://schemas.dissco.tech/schemas/fdo-type/shared-model/latest/tombstone-metadata.json] for tomstoned object. The metadata here will contain information on why, when and by whom a digital object was tombstoned.
+
+We also have a (schema)[https://schemas.dissco.tech/schemas/fdo-profile/tombstone/latest/tombstone-request.json] for requests to tombstone resources to DiSSCo PID API. 
+
 
 #### Other statuses 
 
+PID string can be generated ahead of time to reserve. But this has not been implemented yet. 
+
+
 Based on specific use cases we can also have: Retired, Obsolete, Merged, Split
 
-Data Flow diagram: 
+### Data Flow diagram: 
 
 ```mermaid
 ---
-title: DiSSCo Digital Specimen PID Lifecyle
+title: DiSSCo Digital Specimen PID Lifecycle
 ---  
 flowchart 
 subgraph "Happy Flow" 
@@ -95,15 +104,14 @@ style B fill:#0ff,stroke:#132,stroke-width:4px
     C --> |Yes| I{Check request type, if UPSERT}
     I --> |Yes| H{Update PID record}
     I --> |No| K{Reject request}
-    H --> |set status| J{Active/Draft/Reserved}
+    H --> |set status| J{Active/Draft}
     D{Create PID String, Assign FDO Profile}
     D --> E{Assign Status}
     E --> Reserved
     E --> F[Active]
     E --> Draft
     F --> G{Data Curation}
-    G --> Archived
-    G --> Depracated
+    G --> Tombstoned
 end 
 subgraph "Rollback/Failure" 
 A1[/Specimen Record/] -->|Data Ingestion| B1(De-dup Check)
@@ -111,3 +119,4 @@ B1 --> |External Failures/Errors| C2{Check Error Status}
 C2 --> D2{Delete PID String}
 end
 ```
+
