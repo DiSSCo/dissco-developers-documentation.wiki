@@ -48,20 +48,16 @@ For updated specimens, the rollback flow is as follows:
 
 #### FDO Record 
 
-To work with the PID during any lifecycle, we will need to register the value with the Handle system. This requires a minimal FDO Record. 
+To work with the PID during any lifecycle, we create FDO Records. 
 
-FDO Record are metadata inserted into the PID system and it represents a specific digital object using a particular FDO Profile. FDO Profiles can applied to multiple FDOs, but an FDO Record provides specific key-value pairs of attributes that show the values associated with those attributes for a particular FDO.
+FDO Records are metadata inserted into the PID system (Handle system in our case) and it represents a specific digital object using a particular FDO Profile. FDO Profiles can be applied to multiple FDOs, but an FDO Record provides specific key-value pairs of attributes that show the values associated with those attributes for a particular FDO.
 
-We need to ensure that the string is not taken to avoid duplication of PIDs.
+We have different FDO Profile schemas available in the DiSSCo [Schema repository](https://schemas.dissco.tech/schemas/fdo-profile/.
 
-#### Draft 
-TODO: Minimum FDO Record for **Draft** PID 
+The pidStatus element indicates the lifecycle status. 
 
-Policy: Can Draft PIDs be deleted? 
 
-#### Active 
- 
-Minimum FDO Record for **Active** PID 
+#### Minimum FDO Record 
 
 - fdoProfile
 - digitalObjectType
@@ -76,14 +72,13 @@ Minimum FDO Record for **Active** PID
 - structuralType
 - pidStatus
 
-Active PIDs cannot be deleted. They will be tomstoned 
+Active PIDs cannot be deleted. They will be tomstoned. 
 
 ### Tombstone 
 
-We created a separate digital object (schema)[https://schemas.dissco.tech/schemas/fdo-type/shared-model/latest/tombstone-metadata.json] for tomstoned object. The metadata here will contain information on why, when and by whom a digital object was tombstoned.
+We created a separate digital object (schema)[https://schemas.dissco.tech/schemas/fdo-type/shared-model/latest/tombstone-metadata.json] for tombstoned object. The metadata here will contain information on why, when and by whom a digital object was tombstoned.
 
 We also have a (schema)[https://schemas.dissco.tech/schemas/fdo-profile/tombstone/latest/tombstone-request.json] for requests to tombstone resources to DiSSCo PID API. 
-
 
 #### Other statuses 
 
