@@ -1,110 +1,98 @@
-**Thank you for your interest. This document is still in development. If you are interested in adapting an existing service for DiSSCo, please reach out to the team directly.**
+# Introduction
 
-## Introduction
+Thank you for your interest in offering a Machine Annotation Service (MAS) for the DiSSCo community! DiSSCo is an evolving research infrastructure designed to support digitized natural science collections. It provides Digital Specimens and Digital Media objects from diverse collections in a single harmonized data model, OpenDS. Additionally, DiSSCo offers a collaborative space for the community to annotate these Digital Specimens and Media Objects, enabling post-publication curation.
 
-Machine Annotation Services, or MASs, are computational services that annotate digital specimens and/or associated media. 
+While individuals can manually annotate resources using DiSSCo's DiSSCover platform, currently available in [demo](https://sandbox.dissco.tech/), there’s also a significant opportunity for machine actors to annotate specimens on a large scale. Machine Annotation Services (MASs) are computational tools that automatically produce annotations on digital objects. These services can be triggered either automatically, when a digital object is first ingested into the system, or manually through DiSSCover.
 
-DiSSCo has developed some example MASs, available [here](https://github.com/DiSSCo/demo-enrichment-service-image). 
+Machine Annotation Services, or MASs, are computational services produce annotations on the digital object through an automated process. MASs are triggered either automatically, upon ingestion of a digital object, or triggered manually through DiSSCOver. 
 
-This documentation describes annotations on "DiSSCO resources." These digital objects may be Digital Specimens or Digital Media Objects. 
+DiSSCo has developed some example MASs, which you can explore [here](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/osm-georeferencing). We look forward to your contributions to enhancing the DiSSCo community!
 
+## Data Model
 
-## Registering a MAS
+Within DiSSCo, two kinds of digital objects can be annotated: Digital Specimens and Digital Media, which adhere to the OpenDS specification. To learn more about OpenDS, you can visit the [Terms Site](https://dev.terms.dissco.tech/) and the [OpenDS GitHub](https://github.com/DiSSCo/openDS/). A solid understanding with the OpenDS specification will be useful in preparing developing MASs.
 
-In order for DiSSCo to utilize a MAS, it must be containerized and available in a public container registry. 
-
-MAS providers may register MASs at https://orchestration.dissco.tech/. 
-
-Upon registration, a MAS provider may set filters for what kind of objects it annotates. The filters must be provided in JSON format. For example, a MAS that annotates objects of type https://doi.org/21.T11148/894b1e6cad57e921764e (digital specimens) in the geological field may have the filter: 
-
-```
-{
-  "$.ods:type": [
-    "https://doi.org/21.T11148/894b1e6cad57e921764e"
-  ],
-  "$.ods:topicDiscipline": [
-    "Astrogeology",
-    "Geology",
-    "Palaeontology",
-    "Other Geodiversity",
-    "Unclassified"
-  ]
-}
-```
-
-If a MAS applies a filter, the MAS will only be available for resources that meet the criteria. It is strongly recommended to include filters.  
-
-## Data Models
-
-Digital Specimens and Annotations are implemented using the openDS data model. More information can be found on the [openDS GitHub](https://github.com/DiSSCo/openDS/). Json schemas are served at https://schemas.dissco.tech/. 
+The annotations also follow a specific schema. You can find the expected annotation format [here](https://schemas.dissco.tech/schemas/developer-schema/annotation/0.3.0/annotation-processing-event.json). The schema's components are described later in this document. 
 
 
-## Annotation Pipeline
+# Registering a MAS
 
-DiSSCo communicates with MASs via a Kakfka queue. A user schedules a MAS through the [DiSSCover platform](https://sandbox.dissco.tech/), and DiSSCo sends a Kafka message to the appropriate MAS. 
+In order for DiSSCo to utilize a MAS, it must first be containerized and available in a public container. This ensures the MAS can be deployed and scaled efficiently within the DiSSCo Infrastructure. 
 
-Each scheduled MAS is assigned a jobId, which is included in the Kafka message. This must be returned to DiSSCo unaltered. The kafka message is sent as a JSON in the following structure:
+MAS providers register MASs within the [DiSSCo Orchestration Service](https://dev-orchestration.dissco.tech/) which manages the deployment of such resources. To register a MAS, you must log in to the orchestration service using a Google Account, ORCID, or institutional login. Select the "Machine Annotation Services" tab, and click on the "Add MAS" button to the right. This will lead you to a form to register your MAS  
 
-```
-{
-  "jobId": "20.5000.1025/ABC-123-XYZ",
-  "object": {
-    "digitalSpecimen": {
-      
-    }
-  }
-}
+##  Target Digital Object Filters: 
 
-```
+Upon registration, MAS providers have the option to set filters that determine which objects their MAS will annotate. Filters are an invaluable tool for ensuring that only relevant digital objects are processed by the MAS. For example, if a MAS is specifically designed to annotate media objects, applying a filter such as ods:type = "https://doi.org/21.T11148/bbad8c4e101e8af01115" will exclude any non-relevant objects, ensuring that the MAS only operates on the appropriate data.
 
-The MAS returns its annotations in the form of an AnnotationEvent, which has the following structure:
+When a filter is including on a MAS, the MAS will only be available for resources that meet the specified criteria. Therefore, it is strongly recommended to include filters to optimize the accuracy and efficiency of the annotation process. This targeted approach helps maintain the quality and relevance of annotations generated within the DiSSCo ecosystem.
+
+## Batching Permitted
+
+MAS providers can opt to enable their service for batch annotations, a feature particularly useful for services that can be applied to multiple specimens simultaneously. Batch annotations help reduce computational overhead by allowing DiSSCo to identify resources with identical input data. Instead of running the MAS separately for each resource, DiSSCo applies the annotation across all relevant resources, streamlining the process and conserving resources.
+
+However, it's important to note that a MAS must be specifically designed with batching in mind, as it requires additional metadata to support this functionality. For detailed guidance on developing a batch-enabled MAS, please refer to the "Batching Annotations" section later in this guide.
+
+
+## Setting up a SLA with DiSSCO
+
+TBD
+
+# Annotation Pipeline
+
+DiSSCo communicates with Machine Annotation Services (MASs) through a Kafka queue. Kafka is an asynchronous messaging system. It allows events, such as tasks or data updates, to be sent between systems in a highly reliable and scalable way. When a user schedules a MAS via the [DiSSCover platform](https://sandbox.dissco.tech/), DiSSCo dispatches a Kafka message to the designated MAS, initiating the annotation process. 
+
+Each scheduled MAS task is assigned a unique jobId, which is included in the Kafka message. This jobId must be returned to DiSSCo exactly as it was received to ensure proper tracking and processing. The Kafka message is sent as a JSON object structured as follows:
 
 ```
 {
   "jobId": "20.5000.1025/ABC-123-XYZ",
-  "annotations": [
-    {},
-    {}
-  ],
-  "batchMetadata": {
-    
+  "digitalSpecimen OR digitalMedia": {
+    // follows OpenDS specification
   }
+  "batchingRequested":true
 }
 ```
+
+The boolean value "batchingRequested" indicates whether or not the scheduling user has requested this MAS to be performed as a batch, if applicable. 
+
+The MAS returns its annotations in the form of an AnnotationEvent, according to [this schema](https://schemas.dissco.tech/schemas/developer-schema/annotation/0.3.0/annotation-processing-request.json).
 
 Where "jobId" is the unaltered jobId from the triggering Kafka message, "annotations" is a list of one or more annotations adhering to the [annotation data model for MAS](https://schemas.dissco.tech/schemas/annotations/0.1.0/annotation-for-mas.json), and "batchMetadata" is an optional field describing the property used to create the annotation, described in the next section. 
 
-The json schema for AnnotationEvent can be found [here](https://schemas.dissco.tech/schemas/annotations/0.1.0/annotation-event.json). 
+After processing, the MAS returns its annotations in the form of an AnnotationEvent, adhering to [this schema](https://schemas.dissco.tech/schemas/developer-schema/annotation/0.3.0/annotation-processing-request.json).
 
+The response includes the following key 
+- "jobId": The unaltered jobId from the triggering Kafka 
+- "annotations": A list of one or more annotations, each following the [annotation event data model for MAS](https://schemas.dissco.tech/schemas/developer-schema/annotation/0.3.0/annotation-processing-event.json).
+- "batchMetadata" (optional): A field that describes the property used to generate the annotation, particularly relevant if batch processing was involved. Further details on this can be found in the next section of this guide.
 
 
 ### Batching Annotations
 
-A MAS provider has the choice of allowing their service to facilitate batch annotations. Batch annotations are useful for services that may be applied to multiple specimens and reduce computational consumption. Instead of running a MAS multiple times, DiSSCo locates resources with the same input, which would result in the same result as running the MAS, and applies the annotation to these resources. 
+When a MAS consistently produces the same output from a given input, it’s possible to identify all resources that meet those criteria and annotate them with the same result. For example, a MAS that uses the field $.ods:Event.ods:Location.dwc:locality to generate annotations for ods:Event.ods:Location.dwc:georeference—as demonstrated by the [Mindat Georeferencing MAS](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/mindat-georeferencing)—could apply this method.
 
-If a MAS will always return the same output from a given input, it is possible to find all resources that meet that criteria and annotate those with the same annotation. For instance, a MAS that uses `occurrences.location.locality` to annotate the field `occurrences.location.georeference`, as is the case for the [Mindat Georeferencing MAS](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/mindat-georeferencing). 
+To enable this process, MASs can include batchMetadata in their response. The information provided in the batchMetadata allows DiSSCo to generate search queries that identify resources matching the criteria originally used to produce the annotation. This allows the system to apply the same annotation across multiple resources without needing to re-run the MAS for each individual object.
 
-More than one such object can be in the batchMetadata list. There must be an annotation with the corresponding "placeInBatch" value. 
-
-```
-[
-  {
-    "placeInBatch":"1",
-    "inputField":"digitalSpecimenWrapper.occurrences[1].location.georeference.dwc:decimalLatitude",
-    "inputValue":"111"
-  }
-]
-```
+The schema for batchMetadata can be found [here](https://schemas.dissco.tech/schemas/developer-schema/annotation/0.3.0/annotation-batch-metadata.json), and it includes the following key fields:
 
 
-**placeInBatch**: int, indicates which annotation this batch metadata corresponds to. There MUST be a corresponding "placeInBatch" value in one annotation in the event. If more than one annotations have the same placeInBatch value, only the first annotation will be used.
+For each item in the batchMetadata There must be an annotation with the corresponding "placeInBatch" value. 
 
-**inputField**: full JsonPath of the field used to generate MAS annotation, in dot notation. Indexes may be omitted. If they are provided, they are
-
-**inputValue**: value stored at the given jsonPath. This MUST be the only value the MAS used to generate the annotation with the provided placeInBatch value.
+The schema for the batchMetadata is found [here](https://schemas.dissco.tech/schemas/developer-schema/annotation/0.3.0/annotation-batch-metadata.json).
 
 
-**It is the responsibility of the MAS provider to ensure accuracy in the batch metadata.** We currently only support a single field in the batchMetadata field. If a MAS derives its result based on multiple fields, it is not possible to utilize batching. 
+**placeInBatch**: Integer that indicates which annotation this batch metadata corresponds to. There MUST be a corresponding "placeInBatch" value in one annotation in the event. If more than one annotations have the same placeInBatch value, only the first annotation will be used to create a base annotation. 
+
+**inputField**: The full JSONPath of the field used to generate MAS annotation, in JSONPath dot notation. Indexes must be omitted.
+
+**inputValue**: value stored at the specified JSONPath.
 
 Batching can only be done if the MAS sends annotations of one Type of object in one event - either Digital Specimens OR Media Objects. 
+
+# Conclusion  
+
+Thank you for your commitment to enhancing the DiSSCo community through the development and deployment of MASs. By following the guidelines outlined in this guide, you are playing a crucial role in advancing biodiversity research. Whether through novel machine learning approaches, georeferencing tools, or automated data checks, the contribution of help improve natural science collection data quality across Europe. Machine Annotation Services not only support ongoing research, but also empower the scientific community to engage in meaningful post-publication curation. This collaborative approach enhances the value of digitized collections, ensuring they remain relevant and up to-date long after their initial publication.
+
+
 
