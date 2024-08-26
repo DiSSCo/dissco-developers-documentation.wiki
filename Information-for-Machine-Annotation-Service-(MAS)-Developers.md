@@ -1,16 +1,14 @@
 # Introduction
 
-Thank you for your interest in offering a Machine Annotation Service (MAS) for the DiSSCo community! DiSSCo is an evolving research infrastructure designed to support digitized natural science collections. It provides Digital Specimens and Digital Media objects from diverse collections in a single harmonized data model, OpenDS. Additionally, DiSSCo offers a collaborative space for the community to annotate these Digital Specimens and Media Objects, enabling post-publication curation.
+Thank you for your interest in offering a Machine Annotation Service (MAS) for the DiSSCo community! These services can operate in the DiSSCo data infrastructure to make annotations in an automated way on one or multiple digital objects. DiSSCo is an evolving research infrastructure designed to support digitized natural science collections. It provides Digital Specimens and Digital Media objects from diverse collections in a single harmonized data model, openDS. The Digital Specimen data infrastructure offers a collaborative space for the community to annotate these Digital Specimens and Media Objects for purposes like digitisation, quality enhancement and data enrichment.
 
-While individuals can manually annotate resources using DiSSCo's DiSSCover platform, currently available in [demo](https://sandbox.dissco.tech/), there’s also a significant opportunity for machine actors to annotate specimens on a large scale. Machine Annotation Services (MASs) are computational tools that automatically produce annotations on digital objects. These services can be triggered either automatically, when a digital object is first ingested into the system, or manually through DiSSCover.
+While individuals can manually annotate resources using DiSSCo's DiSSCover platform, as demonstrated in our [sandbox environment](https://sandbox.dissco.tech/), there’s also a significant opportunity for machine actors to annotate specimens on a large scale. Machine Annotation Services (MASs) are computational tools that automatically produce annotations on digital objects when certain conditions are met. These services can be triggered either automatically, when a digital object is first ingested into the system, or manually through a user in DiSSCover. MASs often use external APIs or AI to produce their annotations. A MAS can use the results of another MAS and a MAS can be used in combination with user validation afterwards.
 
-Machine Annotation Services, or MASs, are computational services produce annotations on the digital object through an automated process. MASs are triggered either automatically, upon ingestion of a digital object, or triggered manually through DiSSCOver. 
-
-DiSSCo has developed some example MASs, which you can explore [here](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/osm-georeferencing). We look forward to your contributions to enhancing the DiSSCo community!
+The DiSSCo development team has developed some example MASs, which you can explore [here](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/osm-georeferencing). We look forward to your contributions to enhancing the DiSSCo community!
 
 ## Data Model
 
-Within DiSSCo, two kinds of digital objects can be annotated: Digital Specimens and Digital Media, which adhere to the OpenDS specification. To learn more about OpenDS, you can visit the [Terms Site](https://dev.terms.dissco.tech/) and the [OpenDS GitHub](https://github.com/DiSSCo/openDS/). A solid understanding with the OpenDS specification will be useful in preparing developing MASs.
+Within DiSSCo, two kinds of digital objects can be annotated: Digital Specimens and Digital Media, which adhere to the openDS specification. To learn more about openDS, you can visit the [Terms Site](https://dev.terms.dissco.tech/) and the [OpenDS GitHub](https://github.com/DiSSCo/openDS/). A solid understanding with the openDS specification will be useful in preparing developing MASs.
 
 The annotations also follow a specific schema. You can find the expected annotation format [here](https://schemas.dissco.tech/schemas/developer-schema/annotation/0.3.0/annotation-processing-event.json). The schema's components are described later in this document. 
 
@@ -19,7 +17,7 @@ The annotations also follow a specific schema. You can find the expected annotat
 
 In order for DiSSCo to utilize a MAS, it must first be containerized and available in a public container. This ensures the MAS can be deployed and scaled efficiently within the DiSSCo Infrastructure. 
 
-MAS providers register MASs within the [DiSSCo Orchestration Service](https://dev-orchestration.dissco.tech/) which manages the deployment of such resources. To register a MAS, you must log in to the orchestration service using a Google Account, ORCID, or institutional login. Select the "Machine Annotation Services" tab, and click on the "Add MAS" button to the right. This will lead you to a form to register your MAS  
+MAS providers register MASs within the [DiSSCo Orchestration Service](https://dev-orchestration.dissco.tech/) which manages the deployment of such resources. To register a MAS, you must log in to the orchestration service using a Google Account, ORCID, or institutional login. Select the "Machine Annotation Services" tab, and click on the "Add MAS" button to the right. This will lead you to a form to register your MAS.  
 
 ##  Target Digital Object Filters: 
 
@@ -34,9 +32,9 @@ MAS providers can opt to enable their service for batch annotations, a feature p
 However, it's important to note that a MAS must be specifically designed with batching in mind, as it requires additional metadata to support this functionality. For detailed guidance on developing a batch-enabled MAS, please refer to the "Batching Annotations" section later in this guide.
 
 
-## Setting up a SLA with DiSSCO
+## Providing a MAS to DiSSCo's production environment
 
-TBD
+Currently DiSSCo does not have a production environment yet, but MASs can already be implemented and tried through DiSSCo's Sandbox environment. In the Sandbox, all data including the annotations will be deleted from time to time. When a production environment is available, likely end 2024, developers can offer their MAS in the production environment when their institution is formally recognised as a DiSSCo service provider. Any institution can become a service provider.  For this the institution needs an approved service delivery plan or other formal agreement with DiSSCo ERIC, when the ERIC is established (planned for 2026).
 
 # Annotation Pipeline
 
