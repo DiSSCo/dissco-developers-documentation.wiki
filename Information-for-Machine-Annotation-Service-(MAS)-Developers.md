@@ -6,6 +6,8 @@ While individuals can manually annotate resources using DiSSCo's DiSSCover platf
 
 The DiSSCo development team has developed some example MASs, which you can explore [here](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/osm-georeferencing). We look forward to your contributions to enhancing the DiSSCo community!
 
+A template for MAS development is provided [here](https://github.com/DiSSCo/machine-annotation-service-template)
+
 ## Data Model
 
 Within DiSSCo, two kinds of digital objects can be annotated: Digital Specimens and Digital Media, which adhere to the openDS specification. To learn more about openDS, you can visit the [Terms Site](https://dev.terms.dissco.tech/) and the [OpenDS GitHub](https://github.com/DiSSCo/openDS/). A solid understanding with the openDS specification will be useful in preparing developing MASs.
