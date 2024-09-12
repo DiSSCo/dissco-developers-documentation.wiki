@@ -84,7 +84,7 @@ The schema for the batchMetadata is found [here](https://schemas.dissco.tech/sch
 
 **placeInBatch**: Integer that indicates which annotation this batch metadata corresponds to. There MUST be a corresponding "placeInBatch" value in one annotation in the event. If more than one annotations have the same placeInBatch value, only the first annotation will be used to create a base annotation. 
 
-**inputField**: The full JSONPath of the field used to generate MAS annotation, in JSONPath dot notation. Indexes must be omitted.
+**inputField**: The full JSONPath of the field used to generate MAS annotation, in JSONPath block notation, e.g. `['ods:DigitalSpecimen']['ods:hasIdentification'][*]['ods:hasTaxonIdentification'][*]['dwc:taxonRank']`. Array indexes must be omitted - instead, use wildcards. 
 
 **inputValue**: value stored at the specified JSONPath.
 
