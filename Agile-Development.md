@@ -17,7 +17,7 @@ This section gives a very brief overview of the key terms of Agile development a
 * What are you planning today?
 * Any challenges?
 
-**Sprint Meeting:** These occur bi-weekly on Thursdays and mark the end of one sprint and the beginning of the next. These meetings have two components: the Retrospective and Sprint Planning. Before the meeting, the team should fill out the Retro Board usually sent out before the meeting ([example here](https://easyretro.io/publicboard/XRyQmlcTQ2dVPII2bHiNa5VrKO73/30a63cea-0b5f-4f03-8883-5f8256ff02f8)), indicating what went well and what needs improvement. The Retrospective part of the Sprint Meeting involves discussing these issues and deriving action points from them. 
+**Sprint Meeting:** These occur bi-weekly on Thursdays and mark the end of one sprint and the beginning of the next. These meetings have two components: the Retrospective and Sprint Planning. Before the meeting, the team should fill out the Retro Board usually sent out before the meeting on [parabol](https://action.parabol.co/meetings), indicating what went well and what needs improvement. The Retrospective part of the Sprint Meeting involves discussing these issues and deriving action points from them. 
 
 The Sprint Planning involves looking through the backlog and assigning work to each team member for the following sprint. 
 
