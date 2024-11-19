@@ -8,21 +8,25 @@ Continuous Integration is the part where we produce a piece of new functionality
 
 # Steps for Continuous Integration
 
+The following pipeline is enabled through GitHub actions. See our [example workflow file](https://github.com/DiSSCo/dissco-developers-documentation/blob/main/build.yaml) to follow along. 
+
 ## 1. Automated Code Building and Testing
 
 The first step is relatively obvious: is the code buildable, can a compiler build the code without running into any issues? Besides being buildable, we also validate that all unit and integration tests run successfully. All logic should be tested by unit tests, both the expected flow (happy flow) as the corner cases. Generally, we expect a unit test coverage of 80% of the logic.
 
-## 2. Automated Code Quality Checks
+## 2. Automated Code Quality Checks with Sonar
 
-Buildable and tested code is not necessarily good quality code. Minimizing time spent on fixing bugs and technical debt is one of the goals of DevOps. One of the ways we reduce this is by enforcing strict code quality rules on newly committed code. We use SonarCloud for this, which contains hundreds of validation rules. Each time a developer wants to merge new code into the trunk, it will check if the quality of the code is up to par. It immediately gives feedback on potential bugs or security issues. Only when all issues are resolved can the code be merged into the trunk and be released. By enforcing this at the door, we can be sure we produce high quality, secure code.
+Buildable and tested code is not necessarily good quality code. Minimizing time spent on fixing bugs and technical debt is one of the goals of DevOps. One of the ways we reduce this is by enforcing strict code quality rules on newly committed code. We use [SonarCloud](https://www.sonarsource.com/products/sonarcloud/) for this, which contains hundreds of validation rules. 
+
+Each time a developer wants to merge new code into the trunk, it will check if the quality of the code is up to par. It immediately gives feedback on potential bugs or security issues. Only when all issues are resolved can the code be merged into the trunk and be released. By enforcing this at the door, we can be sure we produce high quality, secure code.
 
 ## 3. Automated Image Building
 
-Each application within the DiSSCo infrastructure is a container. The code we produce is packaged into a container image, a blueprint of a container. Within our CI process we test if our code can also be packaged as a container image.
+Each application within the DiSSCo infrastructure is a container. The code we produce is packaged into a container image, a blueprint of a container. Within our CI process, we test if our code can also be packaged as a container image.
 
-## 4. Automated Vulnerability Scanning
+## 4. Automated Vulnerability Scanning with Trivy
 
-The image can then be scanned by Trivy, which checks our code for any known vulnerabilities and exposures. While not every vulnerability may be immediately addressed, it is important to always be aware of issues and add user stories for any unresolved vulnerability. 
+The image can then be scanned by [Trivy](https://trivy.dev/), which checks our code for any known vulnerabilities and exposures. While not every vulnerability may be immediately addressed, it is important to always be aware of issues and add user stories for any unresolved vulnerability. 
 
 ## 5. Pull Request Review
 
