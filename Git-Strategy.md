@@ -37,6 +37,7 @@ A new repository should always contain a certain set of files that can automatic
 * A .gitignore file
 * A README.md file
 * A LICENCE file
+* A `.github/workflows/build.yaml` file and a `.github/workflows/cache-trivy.yaml` file for the CI/CD pipeline. 
 
 The gitignore file is mandatory. Even if the project does not make use of it, it will still indicate to other developers the repository does not negate anything specific.
 
@@ -55,7 +56,7 @@ We protect the main branch so no non-authorised merges can take place. We force 
 - We dismiss stale pull requests approvals when new commits are pushed. Change in the code will require a new review
 - We require the following status checks before merging:
   - SonarCloud Code Analysis
-- Conversation needs to be resoluted before pull request can be merged
+- Conversation needs to be resolved before pull request can be merged
 
 ## GitHub Desktop
 GitHub Desktop is an application you can install on your local system and lets you create commits with ease. Due to the visual text editor, writing commits is much less of a pain than the terminal equivalent. Furthermore, GitHub Desktop will allow you to look into your commit history, see changes to files and push your commits to your working branch. There is unofficial support for a Linux version of GitHub desktop [here](https://gist.github.com/berkorbay/6feda478a00b0432d13f1fc0a50467f1). 
