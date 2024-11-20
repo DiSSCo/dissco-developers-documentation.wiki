@@ -9,13 +9,6 @@ DiSSCo provides all data according to the OpenDS specification. The Digital Spec
 
 The openDS specification relates to other important structures, standards and initiatives in the wider world, as well as to information science in different domains of scientific discourse. [Positioning openDS in the landscape](https://github.com/DiSSCo/openDS/blob/master/positioning-opends.md) is one of the first and most important steps in development of the specification. Making sure that everyone likely to make use of the model agrees on this is essential to progress.
 
-openDS consists of three principal and interrelated components, as follows:
-
-* The openDS data model. Read the [introduction to the openDS data model](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.md)
-* The Ontology for open Digital Specimens (ODS). Read the [introduction to the ODS ontology](https://github.com/DiSSCo/openDS/blob/master/ods-ontology/ods-ont-intro.md)
-* The openDS Application Programming Interface (API). Read the [introduction to the openDS API](https://github.com/DiSSCo/openDS/blob/master/api-spec/api-intro.md).
-
-
 # FAIR Digital Object Records (FDO Record)
 
 [GitHub](https://github.com/DiSSCo/openDS/tree/master/data-model/fdo-profile)  |  [JSON Schemas](https://schemas.dissco.tech/schemas/fdo-profile/)
