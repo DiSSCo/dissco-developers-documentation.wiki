@@ -101,7 +101,7 @@ Additional ArgoCD applications manage the Prometheus node exporter and the kuber
 # 4. Visualizing Data With Grafana
 Telemetry data across Naturalis is aggregated in Grafana, a data visualization platform. 
 
-## 4.1 Metrics Data
+## 4.1 Visualizing Metrics Data
 
 Metrics are stored in [Mimir](https://grafana.com/oss/mimir/), a storage solution for Prometheus metrics, and are available in Grafana as a data source. Mimir fetches data using PromQL, the Prometheus query language.
 
@@ -114,7 +114,7 @@ There are a few Prometheus data sources in Grafana, but DiSSCo data goes directl
 
 There are many Grafana dashboard templates publicly available. We use [dashboards from this repository](https://github.com/dotdc/grafana-dashboards-kubernetes).
 
-## 4.2
+## 4.2 Visualizing Log Data
 
 Logs are stored in Clickhouse, a column-oriented SQL database for analytics. DiSSCo data is stored in the main Clickhouse datasource on Grafana. 
 
