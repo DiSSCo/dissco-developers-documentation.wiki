@@ -1,13 +1,13 @@
-To provide structure to DiSSCo resources and route traffic DiSSCo has implemented a network plan.
+To provide structure to DiSSCo resources and route traffic, DiSSCo has implemented a network plan.
 In general an environment consists of two virtual networks.
-Within the AWS ecosystem these are called Virtual Private Clouds (VPC's).
+Within the AWS ecosystem these are called Virtual Private Clouds (VPCs).
 
 ## Kubernetes
-In the first VPC we deploy our Kubernetes cluster through the managed AWS solution, Elastic Kubernetes Service (EKS).
+In the first VPC, we deploy our Kubernetes cluster through the managed AWS solution, Elastic Kubernetes Service (EKS).
 To provide clear separation to other resources we restrict this VPC to only EKS resources.
 These resources are managed by EKS and no manual intervention needs to take place.
 
-## Databases and other vm's
+## Databases and other VMs
 In the second VPC we deploy our other resources, such as databases and handle servers.
 These resources need enough room to replicate and fail-over when necessary.
 Access to the second VPC is managed by DiSSCo.
