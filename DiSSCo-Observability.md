@@ -1,7 +1,7 @@
 # 1. Introduction 
 This document describes the observability stack of the DiSSCo Kubernetes cluster. It is designed to complement the observability documentation developed by the Naturalis Infra team. 
 
-This document assumes basic knowledge of Kubernetes. 
+This document assumes basic knowledge of Kubernetes.
 
 This document references the following: 
 * [Observability at Naturalis](https://docs.devops.naturalis.io/observability/index.html)
