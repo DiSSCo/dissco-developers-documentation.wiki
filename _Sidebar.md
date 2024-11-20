@@ -26,3 +26,4 @@ Navigation
 - Other
   - [Spider Publication DOIs](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Digital-Specimen-DOIs-for-Jeremy's-Spider-publication)
   - [Naming Convention](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Naming-convention-datamodel)
+  - [Harmonisation assumptions](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Harmonisation-assumptions)
