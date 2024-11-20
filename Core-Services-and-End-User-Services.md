@@ -71,10 +71,6 @@ DiSSCover is a platform for DiSSCo to increase the value of specimen data throug
 ## European Loans and Visits System (ELViS)
 
 This service provides a unified way to request visits, loans, and virtual access. Virtual access requests through ELViS including support for collaborating on VA ideas and proposal submission, providing on-demand digitization as a new type of access. 
-
-
-## OpenRefine
-
-OpenRefine is an open source tool for working with messy data: cleaning it; transforming it from one format into another; and extending it with web services and external data. DiSSCo’s OpenRefine Data Management Tool will connect with the DiSSCo core architecture and provide the opportunity for pre-upload data cleaning functionality and also help create Digital Specimens. The primary target for this tool is small organisations that have CMS or other structured data catalog systems. It can also help individual data managers to clean and transform data. 
+ 
 
 
