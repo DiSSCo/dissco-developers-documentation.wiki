@@ -1,3 +1,23 @@
+
+# Open Data Specimen (openDS)
+
+[Terms Page](https://dev.terms.dissco.tech/)
+[GitHub](https://github.com/DiSSCo/openDS)
+[JSON Schemas](https://schemas.dissco.tech/schemas/fdo-type/)
+
+_latest version: 0.4_ 
+
+DiSSCo provides all data according to the OpenDS specification. The Digital Specimen is the core data model defining the abstraction to encapsulate "everything about" a physical specimen. OpenDS provides concepts and "logic" to express a Digital Specimen, but also media, organization types etc. 
+
+The openDS specification relates to other important structures, standards and initiatives in the wider world, as well as to information science in different domains of scientific discourse. [Positioning openDS in the landscape](https://github.com/DiSSCo/openDS/blob/master/positioning-opends.md) is one of the first and most important steps in development of the specification. Making sure that everyone likely to make use of the model agrees on this is essential to progress.
+
+openDS consists of three principal and interrelated components, as follows:
+
+* The openDS data model. Read the [introduction to the openDS data model](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.
+* The Ontology for open Digital Specimens (ODS). Read the [introduction to the ODS ontology](https://github.com/DiSSCo/openDS/blob/master/ods-ontology/ods-ont-intro.md); 
+* The openDS Application Programming Interface (API). Read the [introduction to the openDS API](https://github.com/DiSSCo/openDS/blob/master/api-spec/api-intro.md).
+
+
 # FAIR Digital Object Records (FDO Record)
 
 DiSSCo uses Persistent Identifiers (PIDs) for its digital objects, including Digital Specimens. A PID consists of at least two pieces of information: the name (i.e. the identifier string) and the location of the object. 
@@ -33,24 +53,6 @@ All attributes in the DOI model, plus additional attributes for photographs, vid
 
 All attributes in the DOI model, plus additional attributes for Digital Extended Specimens. 
 * Example attributes: specimenHost, physicalIdentifier
-
-**Subtypes**
-
-There is ongoing discussion on whether or not to implement subtypes of Digital Specimens (e.g. botany specimen, mineral specimen, etc). This is not currently part of the FDO model. 
-
-# Open Data Specimen (openDS)
-
-[GitHub](https://github.com/DiSSCo/openDS)
-
-DiSSCo will use openDS for its datamodels. The Digital Specimen is the core data model defining the abstraction to encapsulate "everything about" a physical specimen. OpenDS provides concepts and "logic" to express a Digital Specimen, but also media, organization types etc. Development of openDS is ongoing. 
-
-The openDS data model relates to other important structures, standards and initiatives in the wider world, as well as to information science in different domains of scientific discourse. [Positioning openDS in the landscape](https://github.com/DiSSCo/openDS/blob/master/positioning-opends.md) is one of the first and most important steps in development of the specification. Making sure that everyone likely to make use of the model agrees on this is essential to progress.
-
-openDS consists of three principal and interrelated components, as follows:
-
-* The openDS data model. Read the [introduction to the openDS data model](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.
-* The Ontology for open Digital Specimens (ODS). Read the [introduction to the ODS ontology](https://github.com/DiSSCo/openDS/blob/master/ods-ontology/ods-ont-intro.md); 
-* The openDS Application Programming Interface (API). Read the [introduction to the openDS API](https://github.com/DiSSCo/openDS/blob/master/api-spec/api-intro.md).
 
 
 # Minimum Information about a Specimen (MIDS)
