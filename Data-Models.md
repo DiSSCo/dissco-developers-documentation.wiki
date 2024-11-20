@@ -1,9 +1,7 @@
 
 # Open Data Specimen (openDS)
 
-[Terms Page](https://dev.terms.dissco.tech/)
-[GitHub](https://github.com/DiSSCo/openDS)
-[JSON Schemas](https://schemas.dissco.tech/schemas/fdo-type/)
+[Terms Page](https://dev.terms.dissco.tech/)  |  [GitHub](https://github.com/DiSSCo/openDS/tree/master/data-model/fdo-type)  |  [JSON Schemas](https://schemas.dissco.tech/schemas/fdo-type/)
 
 _latest version: 0.4_ 
 
@@ -13,12 +11,16 @@ The openDS specification relates to other important structures, standards and in
 
 openDS consists of three principal and interrelated components, as follows:
 
-* The openDS data model. Read the [introduction to the openDS data model](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.
-* The Ontology for open Digital Specimens (ODS). Read the [introduction to the ODS ontology](https://github.com/DiSSCo/openDS/blob/master/ods-ontology/ods-ont-intro.md); 
+* The openDS data model. Read the [introduction to the openDS data model](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.md)
+* The Ontology for open Digital Specimens (ODS). Read the [introduction to the ODS ontology](https://github.com/DiSSCo/openDS/blob/master/ods-ontology/ods-ont-intro.md)
 * The openDS Application Programming Interface (API). Read the [introduction to the openDS API](https://github.com/DiSSCo/openDS/blob/master/api-spec/api-intro.md).
 
 
 # FAIR Digital Object Records (FDO Record)
+
+[GitHub](https://github.com/DiSSCo/openDS/tree/master/data-model/fdo-profile)  |  [JSON Schemas](https://schemas.dissco.tech/schemas/fdo-profile/)
+
+_latest version: 1.0_
 
 DiSSCo uses Persistent Identifiers (PIDs) for its digital objects, including Digital Specimens. A PID consists of at least two pieces of information: the name (i.e. the identifier string) and the location of the object. 
 
