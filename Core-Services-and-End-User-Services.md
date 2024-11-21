@@ -6,7 +6,7 @@ DiSSCo uses the Handle System to resolve persistent identifiers, a global distri
 
 DiSSCo is implementing FAIR Digital Object (FDO) Types for its digital objects. The Type of the digital object will determine what additional, machine-actionable information is stored in the PID record. The data model for these types is in ongoing development. 
 
-DiSSCo's Local Handle Server is deployed on an EC2 Server on AWS and links with a PostgreSQL database. Handles can be created, updated, or archived using the DiSSCo Handle Manager API. 
+DiSSCo's Local Handle Server is deployed on an EC2 Server on AWS and links with a MongoDB document store. Handles can be created, updated, or tombstoned, and FDO records can be fetched, using the DiSSCo Handle Manager API. 
 
 
 ## Translator Services
