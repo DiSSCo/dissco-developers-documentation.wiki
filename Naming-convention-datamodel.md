@@ -22,5 +22,5 @@ Examples are:
 # An array of objects
 An array of objects is plural and start with hasXXX.
 Examples are:
-- `ods:hasEvent`
-- `ods:hasEntityRelationship`
+- `ods:hasEvents`
+- `ods:hasEntityRelationships`
