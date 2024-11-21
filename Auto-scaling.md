@@ -30,6 +30,10 @@ It can handle and process large amount of events by automatically scaling up and
 KEDA is deployed using ArgoCD with the Helm chart.
 An example of a KEDA Scaler can be found for example in the [digital-specimen-processor](https://github.com/DiSSCo/dissco-core-deployment/blob/main/test/digital-specimen/digital-specimen-processor-kafka.yaml)
 
+### Kube Green :seedling: 
+
+Kube-green is a Kubernetes add-on that automatically shuts down resources according to a set schedule. Its intention is to reduce wasted compute power and carbon emissions. In DiSSCo, we use kube-green to automatically scale down most of the test environment outside working hours (8:00-18:00 Monday-Friday). 
+
 ## Infrastructure scaling
 Besides scaling the application we also need to automatically scale the underlying infrastructure, the virtual machines supporting our cluster.
 Application can scale down to 0 but if the machines keep running we won't reap the benefits.
@@ -53,6 +57,3 @@ The two nodes in the managed group can be used to deploy applications that are v
 
 Karpenter is deployed by ArgoCD using a Helm chart.
 A NodePool object is then added to configure Karpenter, [this is the current configuration used](https://github.com/DiSSCo/dissco-core-deployment/blob/main/test/karpenter/nodegroup.yaml).
-
-
-
