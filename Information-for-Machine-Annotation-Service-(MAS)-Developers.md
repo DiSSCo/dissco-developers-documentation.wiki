@@ -70,7 +70,7 @@ The response includes the following key
 
 ### Batching Annotations
 
-When a MAS consistently produces the same output from a given input, it’s possible to identify all resources that meet those criteria and annotate them with the same result. For example, a MAS that uses the field $.ods:Event.ods:Location.dwc:locality to generate annotations for ods:Event.ods:Location.dwc:georeference—as demonstrated by the [Mindat Georeferencing MAS](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/mindat-georeferencing)—could apply this method.
+When a MAS consistently produces the same output from a given input, it’s possible to identify all resources that meet those criteria and annotate them with the same result. For example, a MAS that uses the field $.ods:hasEvents.ods:hasLocation.dwc:locality to generate annotations for ods:hasEvents.ods:hasLocation.dwc:georeference—as demonstrated by the [Mindat Georeferencing MAS](https://github.com/DiSSCo/demo-enrichment-service-image/tree/main/mindat-georeferencing)—could apply this method.
 
 To enable this process, MASs can include batchMetadata in their response. The information provided in the batchMetadata allows DiSSCo to generate search queries that identify resources matching the criteria originally used to produce the annotation. This allows the system to apply the same annotation across multiple resources without needing to re-run the MAS for each individual object.
 
@@ -84,7 +84,7 @@ The schema for the batchMetadata is found [here](https://schemas.dissco.tech/sch
 
 **placeInBatch**: Integer that indicates which annotation this batch metadata corresponds to. There MUST be a corresponding "placeInBatch" value in one annotation in the event. If more than one annotations have the same placeInBatch value, only the first annotation will be used to create a base annotation. 
 
-**inputField**: The full JSONPath of the field used to generate MAS annotation, in JSONPath block notation, e.g. `['ods:DigitalSpecimen']['ods:hasIdentification'][*]['ods:hasTaxonIdentification'][*]['dwc:taxonRank']`. Array indexes must be omitted - instead, use wildcards. 
+**inputField**: The full JSONPath of the field used to generate MAS annotation, in JSONPath block notation, e.g. `['ods:DigitalSpecimen']['ods:hasIdentifications'][*]['ods:hasTaxonIdentifications'][*]['dwc:taxonRank']`. Array indexes must be omitted - instead, use wildcards. 
 
 **inputValue**: value stored at the specified JSONPath.
 
