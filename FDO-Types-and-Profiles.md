@@ -9,7 +9,7 @@ The digital object type defines what the object represents (e.g., a "Digital Spe
 
 The FDO Profile and object type are distinct but closely related concepts.
 
-For more information see the [FDO Forum Specification page. ](https://fairdo.org/specifications/).
+For more information see the [FDO Forum Specification page](https://fairdo.org/specifications/).
  
 
 Current DiSSCo FAIR Digital Object (FDO) Types and Profiles:
