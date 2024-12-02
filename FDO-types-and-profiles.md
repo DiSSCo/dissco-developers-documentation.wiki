@@ -12,4 +12,4 @@ Table with all the current FDO types and profiles for the different Digital Obje
 | Digital Object Identifier | N/A | https://doi.org/21.T11148/527856fd709ec8c5bc8c |
 | Handle | N/A | https://doi.org/21.T11148/532ce6796e2828dd2be6 |
 
-Annotation has an additional older FDO record, 21.T11148/de3b78b64190965365f7
+Annotation has an additional older FDO record, https://doi.org/21.T11148/21.T11148/de3b78b64190965365f7
