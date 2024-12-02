@@ -1,3 +1,10 @@
+**FDO Profiles** describe the metadata attributes that go into the record of an FDO. The FDO Profile lists all metadata attributes together with what types of values are expected and their cardinality.
+
+An **FDO Record** (often also called PID Record) can be seen as an instantiation of a FDO Profile for a  particular digital object. While an FDO Profile is generic and multiple FDOs can conform to it, an FDO Record is specific and lists metadata attributes as key-value pairs, showing the specific values that metadata attributes (the keys) take for a certain FDO.
+
+The digital object type describes what the object is (e.g. a "Digital Specimen", or a "Dataset"), which is essential for defining some type-specific metadata attributes and what operations are allowed on that type of object, among other things. The FDO Profile and type are different things, but are strongly related. 
+
+
 Table with all the current DiSSCo FAIR Digital Object (FDO) Types and Profiles for the different Digital Objects. 
 
 
