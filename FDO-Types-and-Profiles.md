@@ -4,6 +4,7 @@ An **FDO Record** (often also called PID Record) can be seen as an instantiation
 
 The digital object type describes what the object is (e.g. a "Digital Specimen", or a "Dataset"), which is essential for defining some type-specific metadata attributes and what operations are allowed on that type of object, among other things. The FDO Profile and type are different things, but are strongly related. 
 
+For more information see the [FDO Forum Specification page. ](https://fairdo.org/specifications/).
 
 Table with all the current DiSSCo FAIR Digital Object (FDO) Types and Profiles for the different Digital Objects. 
 
