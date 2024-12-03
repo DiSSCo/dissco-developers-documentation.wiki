@@ -22,6 +22,7 @@ Navigation
 - Release Management
   - [Acceptance Release](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Acceptance-Release-checklist)
   - [Kubernetes Upgrade](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Kubernetes-upgrade)
+  - [Domain Names|(https://github.com/DiSSCo/dissco-developers-documentation/wiki/Domain-names)
 - Information for Third Parties
   - [Information for MAS Developers](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Information-for-Machine-Annotation-Service-(MAS)-Developers)
 - Other
