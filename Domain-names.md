@@ -15,4 +15,5 @@ An overview of the domain names managed by DiSSCo and who is responsible for the
 | acc.api.dissco.tech | DiSSCo (Core team) | Acceptance |
 | dev.dissco.tech | DiSSCo (Core team) | Development |
 | dev.api.dissco.tech | DiSSCo (Core team) | Development |
+| dev.orchestration.dissco.tech | DiSSCo (Core team) | Development |
 | dev.mids.dissco.tech | DiSSCo (Core team) | Development |
