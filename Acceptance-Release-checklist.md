@@ -24,7 +24,29 @@ Only for the objects DigitalSpecimen, DigitalMediaObject and Annotation is a pur
 To purge data from elasticSearch we can make a port-forward to kibana.
 `k port-forward -n elastic service/kibana-kb-http 5601`
 We then go to [https://localhost:5601/login?next=%2Fapp%2Fhome](https://localhost:5601/login?next=%2Fapp%2Fhome) (Ignore the cert warning) and login with the credentials.
-We can now use Kibana (Stack Management -> Index Management).
+We can now use Kibana (Stack Management -> Index Management) to delete and recreate the speicmen and media indexes. 
+
+After the index has been deleted, its mappings need to be recreated. This can be done through the API or the kibana dev tools. 
+
+First, update the field limit on each index: 
+
+```
+PUT /digital-media-object/_settings
+{
+ "index.mapping.total_fields.limit": 2000
+}
+```
+
+The mapping is available on the [Deployment Repo](https://github.com/DiSSCo/dissco-core-deployment/tree/main/elastic-schemas). You may run the schema generation script to make sure the index is up to-date with the latest version of OpenDS. When you have the mapping, update the index you just created:
+
+```
+PUT /digital-media-object/_mapping
+{
+  "properties": {
+    // mapping here
+  }
+}
+```
 
 ## MongoDB Index purge
 In MongoDB we store versions for our objects.
