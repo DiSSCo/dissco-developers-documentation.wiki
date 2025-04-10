@@ -56,68 +56,57 @@ We protect the main branch so no non-authorised merges can take place. We force 
 - We dismiss stale pull requests approvals when new commits are pushed. Change in the code will require a new review
 - We require the following status checks before merging:
   - SonarCloud Code Analysis
+  - No high/critical security vulnerabilities
 - Conversation needs to be resolved before pull request can be merged
-
-## GitHub Desktop
-GitHub Desktop is an application you can install on your local system and lets you create commits with ease. Due to the visual text editor, writing commits is much less of a pain than the terminal equivalent. Furthermore, GitHub Desktop will allow you to look into your commit history, see changes to files and push your commits to your working branch. There is unofficial support for a Linux version of GitHub desktop [here](https://gist.github.com/berkorbay/6feda478a00b0432d13f1fc0a50467f1). 
-
 
 # Working on User Stories
 
-When you start to work on the user stories that are stated by the product owner, you will make use of the repository belonging to that user story. For every user story or a new branch will be made. Remember, according to trunk based development new branches will be short lived and specifically made for one user story. Important to recognize is that branches will always and only sprout from the main branch. This will make sure the structure will remain simple and clean.
+Typically, each user story should result in at most one branch. Remember, according to trunk based development, new branches will be short lived and specifically made for one user story. Important to recognize is that branches will always and only sprout from the main branch. This will make sure the structure will remain simple and clean.
 
 
 ## Branch Naming Conventions
 
-When creating a new branch to work on a user story, we make use of standard naming conventions. The naming conventions indicate the purpose of a branch and the origin in the shape of the user story. When using the naming conventions we will make sure to work inline with the TeamWork application that provides the user stories and contextual information. Every user story in TeamWork contains an identifier we use to refer to the origin of the branch. 
+When creating a new branch to work on a user story, we make use of standard naming conventions. The naming conventions indicate the purpose of a branch and the origin in the shape of the user story. When using the naming conventions we will make sure to work inline with the TeamWork application that provides the user stories and contextual information. 
 
-Below are the the main naming conventions that can be used (Bera, 2020):
+**feature**: The feature naming convention indicates a branch whereupon a new feature is being developed.
+Example: feature/{brief description}
 
-**feature:** The feature naming convention indicates a branch whereupon a new feature is being developed. It is constructed using the feature keyword and the TeamWork identifier of the user story. 
-Example: _feature/{teamwork_item_id}_
+**bug**: The bug naming convention indicates a branch that is being used to resolve a bug inside developed code. A file name can be used when a bug is not relevant to an user story anymore.
+Example: bug/{brief description} or bug/{file_name}
 
-**bug:** The bug naming convention indicates a branch that is being used to resolve a bug inside developed code. It is constructed by using the bug keyword, followed by the TeamWork identifier of the user story or a file name. A file name can be used when a bug is not relevant to an user story anymore.
-Example: _bug/{teamwork_item_id}_ or _bug/{file_name}_
+**hotfix**: We use “hotfix” to designate a short-lived branch for small PRs. (The difference between a feature and hotfix is somewhat subjective.)
+Example: hotfix/{version 0.1}
 
-**release:** The release naming convention indicates a branch containing a stable release of the application. Different from feature or bug branches, this branch can remain some time until a new release is planned and replaces the old one. Release branches are not commonly used when working in continuous development (Hammant1, 2020).
-Example: _release/{version 0.1}_
 
-**hotfix:** A hotfix branch exists for quick bug fixes upon a release branch. This is the only time during trunk based development when a branch can be created from a branch different from the main trunk. Hot fixes can occur when release branches are as stable as they need to be to be classified as releases.
-Example: _hotfix/{version 0.1.1}_
+## Creating a Pull Request
 
-## Creating a Commit
-When working on a branch, it is a good practice to make a commit when you finish a part of a user story. To maintain a structure in the way we commit, we have set a pair of guidelines for the provided description. This way we want to prevent vague commits so every developer has a change to look into the committed additions, changes or removals.
+When your commits ‘fully’ implement the requested features of a user story, it is time to create a pull request. First off, make sure you have committed all necessary changes to your branch. Secondly, push your branch’s changes to the main branch, the trunk of the repository. Git will now allow you to create a pull request. When creating a new pull request, check if you select the correct branch and if all commits are present. 
 
-A general commit consists of two components: a title and a description.
-
-Title: The title of a commit needs to be short but descriptive. It should give other developers just a general impression of what is in store. For example: when creating a calculator application, I commit the memory function, a fitting title would be: ‘Calculator memory function’ or just a part: ‘Calculator memory function part 1/3.
-
-Description: The description should further define the contents of a commit. It can contain several lines of information but should remain brief. Try to list the important items you added, changed or removed for this commit and think of a suitable statement to accompany the list. Furthermore, try to write in a present tense, the commit has yet to be merged and could be backed up by another commit. The example below makes use of the calculator example:
+The description of a PR should summarize the contents of a PR. It can contain several lines of information but should remain brief. Try to list the important items you added, changed or removed for this commit and think of a suitable statement to accompany the list. Furthermore, try to write in a present tense, the commit has yet to be merged and could be backed up by another commit. The example below makes use of the calculator example:
 
 > This commit adds a refined way the Calculator can remember numbers for future usage. It changes the interface to suit the new functionality. It removes the old, outdated memory function.
 > Adds: A new memory function for the Calculator
 > Changes: The interface to support the new memory function
 > Removes: The old function for remembering numbers
 
-## Creating a Pull Request
-
-When your commits ‘fully’ implement the requested features of a user story, it is time to create a pull request. First off, make sure you have committed all necessary changes to your branch. Secondly, push your branch’s changes to the main branch, the trunk of the repository. Git will now allow you to create a pull request. When creating a new pull request, check if you select the correct branch and if all commits are present. Now insert a brief but direct description of the feature you are going to add with the pull request similar to how we shape up a description of a commit. Lastly add your co-developers as reviewers so they can review the code. Save the pull request.
+Lastly add your co-developers as reviewers so they can review the code. Save the pull request.
 
 What happens now? In the most favorable situation, the co-developers will review your code within a short period of time. This will allow for optimization of the code and give the opportunity to yourself and the others to learn from each other’s code. It is not necessary to review the code by all co-developers, but the aim is to let at least one developer review the code. Therefore it is not a good practice to merge your code into the main branch without any notice of other developers. When a developer has finished reviewing, you can optionally apply changes in a new commit. When satisfied and with permission of at least one other developer (preferably the senior developer), the pull request can be merged into the trunk.
 
 In order to merge a pull request to the trunk, the following conditions must be met:
 
 * Review and approval by at least one other developer
-* No SonarCloud issues (SonarCloud, our code quality-checker, is discussed later in this document)
+* No SonarCloud issues
+* No High/Critical security vulnerabilities
 * 80% unit test coverage
 
 # GitHub Actions
 
 GitHub actions are driven by workflows. We use GitHub actions to assess code quality, identify vulnerabilities, and to push code to the Elastic Container Registry on AWS. 
 
-To set up GitHub actions, create a build.yaml file with the following path: `.github/workflows.` The [build.yaml](https://github.com/DiSSCo/dissco-core-info/blob/e53008b5df58febabbbf23c68155fed8b96386e6/build.yaml) file in this repository is a good example of what needs to be implemented. 
+To set up GitHub actions, create a build.yaml file with the following path: `.github/workflows.` The [build.yaml](https://github.com/DiSSCo/dissco-core-backend/blob/main/.github/workflows/build.yaml) file in this repository is a good example of what needs to be implemented. 
 
-A push to main or an open pull request will trigger the actions. The first action is to build the pushed project and run all unit tests. Upon a successful build and run, our quality checker SonarCloud will run its quality analysis on the code and verify test coverage. 
+A push to main or an open pull request will trigger the actions. The first action is to build the pushed project and run all unit tests. Upon a successful build and run, our quality checker SonarCloud will run its quality analysis on the code and verify test coverage. Trivy will then check for security vulnerabilities. 
 
 ## Build and Analyze 
 
@@ -130,7 +119,7 @@ Within DiSSCo, we expect all SonarCloud issues to be resolved before merging . S
 
 In Java, in addition to adding an action in your `build.yaml` file, the following plugins and dependencies are required in your `pom.xml` to allow SonarCloud scanning:
 
-`
+```
 <properties>    
     <sonar.organization>dissco</sonar.organization>
     <sonar.host.url>https://sonarcloud.io</sonar.host.url>
@@ -178,16 +167,26 @@ In Java, in addition to adding an action in your `build.yaml` file, the followin
           </execution>
         </executions
 </plugin>
-`
+```
 
 In JavaScript, create a [sonar-project.properties](https://github.com/DiSSCo/BiCIKL-Linkages-front-end/blob/8fb114974562a79e6522e0ca8185e11e20215bc9/sonar-project.properties) file in the root directory of your project.
+
+```
+<properties>    
+    <sonar.organization>dissco</sonar.organization>
+    <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+    <sonar.coverage.jacoco.xmlReportPaths>
+        ../app-it/target/site/jacoco-aggregate/jacoco.xml 
+    </sonar.coverage.jacoco.xmlReportPaths>
+</properties>
+```
 
 
 ## Vulnerability Scanning With Trivy
 
 [Trivy](https://trivy.dev/) is an open-source tool that scans a project for Common Vulnerabilities and Exposures (CVEs). It checks your Software Bill of Materials using an up to-date CVE database and rates any vulnerabilities from Low to Critical severity. If an issue has been fixed in a later version, Trivy tells you which version you need to update to.
 
-You can scan an image locally as well as incorporate Trivy into your GitHub workflow. To add Trivy to your workflow, you only need to add it to your `build.yaml` file. 
+You can scan an image locally as well as incorporate Trivy into your GitHub workflow. To add Trivy to your workflow, you only need to add it to your `build.yaml` file.
 
 Trivy is a powerful tool for identifying vulnerabilities in a project. Sometimes, issues may be easily fixed by updating your dependencies. If an issue has not been fixed, however, you have a problem. Some CVEs may not be immediately addressed.
 
