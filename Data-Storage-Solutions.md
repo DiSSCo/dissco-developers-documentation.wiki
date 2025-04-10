@@ -7,7 +7,7 @@ In general, we distinguished four types of data within DiSSCo:
 - **Active data (Postgres)** -> Data that is actively used by the user, whether man or machine. The user can only act on the latest version of the data. These changes need to be fast, atomic, and consistent. When a user adds change the object this change should be immediate, timing is of importance. We use a Postgres relational database for this data. 
 - **Indexed data (ElasticSearch)** -> To provide full search capabilities, we need to index the active data. Users will then be able to search on particular fields or through the whole object. As we need to limit the amount of fields indexed we will only index the harmonized fields. We use ElasticSearch for this data. 
 - **Provenance data (MongoDB)** -> This is historic data. The events provide information about the previous version and what changes were made and by whom to come to the current version. Event data are immutable and provide limited ways to search through it.
-- **Identifiers** -> These are Persistent Identifiers (PIDs). DiSSCo uses a custom document store (MongoDB) to store handles and DOIs. These PIDs are accessible to the Global Handle Registry, making them globally resolvable. 
+- **Persistent Identifiers (MongoDB)** -> These are Persistent Identifiers (PIDs). DiSSCo uses a custom document store (MongoDB) to store handles and DOIs. These PIDs are accessible to the Global Handle Registry, making them globally resolvable. 
 
 Each of these three different types of storage requires different solutions. 
 In the next sections we will go over the choices that have been made.
