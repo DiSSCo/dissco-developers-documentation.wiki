@@ -3,19 +3,14 @@ DiSSCo uses several solutions to store and retrieve data.
 Each has been picked for their particular strengths and abilities.
 We try to use industry-standard open source technologies which follow general principles.
 This should enable us to change the particular tooling when we feel there is a better solution available.
-In general, we distinguished three types of data within DiSSCo:
-- **Identifiers** -> These are Persistent Identifiers (PIDs). DiSSCo stores identifiers for all non DOI objects within its own infrastructure. These so-called Handles provide a unique identifier as well as metadata about the identifier.
-- **Active data** -> Data that is actively used by the user, whether man or machine. The user can only act on the latest version of the data. These changes need to be fast, atomic, and consistent. When a user adds change the object this change should be immediate, timing is of importance.
-- **Indexed data** -> To provide full search capabilities we need to index the active data. Users will then be able to search on particular fields or through the whole object. As we need to limit the amount of fields indexed we will only index the harmonized fields.
-- **Event data** -> This is historic data. The events provide information about the previous version and what changes were made and by whom to come to the current version. Event data are immutable and provide limited ways to search through it.
+In general, we distinguished four types of data within DiSSCo: 
+- **Active data (Postgres)** -> Data that is actively used by the user, whether man or machine. The user can only act on the latest version of the data. These changes need to be fast, atomic, and consistent. When a user adds change the object this change should be immediate, timing is of importance. We use a Postgres relational database for this data. 
+- **Indexed data (ElasticSearch)** -> To provide full search capabilities, we need to index the active data. Users will then be able to search on particular fields or through the whole object. As we need to limit the amount of fields indexed we will only index the harmonized fields. We use ElasticSearch for this data. 
+- **Provenance data (MongoDB)** -> This is historic data. The events provide information about the previous version and what changes were made and by whom to come to the current version. Event data are immutable and provide limited ways to search through it.
+- **Identifiers** -> These are Persistent Identifiers (PIDs). DiSSCo uses a custom document store (MongoDB) to store handles and DOIs. These PIDs are accessible to the Global Handle Registry, making them globally resolvable. 
 
 Each of these three different types of storage requires different solutions. 
 In the next sections we will go over the choices that have been made.
-## Persistent Identifiers (Handles/DOI)
-For the storage of identifiers we are limited to the functionality provided by the Local Handle Server (LHS).
-The LHS provide information for PID resolution and ensures that the request through different resolution providers ([hdl](http://hdl.handle.net/) or [doi](https://www.doi.org/)) will end up at DiSSCo. This handle server by default stores its data on disk. However, due to limitations in the API (no batch functionality) we switched to a solution which uses a documentstore as storage. This means that all identifier records are stored in a [MongoDB](https://www.mongodb.com/) instance. 
-
-Each field in the FDO record results in a new document in the database. The ID (handle or DOI) is indexed, and for media and specimen records, we also index normalised versions of the media URL and the physical specimen ID, respectively. This allows the Handle API to retrieve the records quickly without needing the Handle of the object, ensuring that no media nor specimen is issued a duplicate handle. 
 
 ## Active data
 For active data, we have chosen for a relational database solution with as implementation [PostgreSQL](https://www.postgresql.org/).
@@ -44,3 +39,9 @@ The amount of event data could grow rapidly as each change on an object triggers
 This means we need a scalable solution providing only limited search capabilities.
 We therefore believe a document store is best suited for this type of data.
 We will use [MongoDB](https://www.mongodb.com/) as implementation which is backed by a large community and provides all functionality needed.
+
+## Persistent Identifiers (Handles/DOI)
+For the storage of identifiers we are limited to the functionality provided by the Local Handle Server (LHS).
+The LHS provide information for PID resolution and ensures that the request through different resolution providers ([hdl](http://hdl.handle.net/) or [doi](https://www.doi.org/)) will end up at DiSSCo. This handle server by default stores its data on disk. However, due to limitations in the API (no batch functionality) we switched to a solution which uses a documentstore as storage. This means that all identifier records are stored in a [MongoDB](https://www.mongodb.com/) instance. 
+
+Each field in the FDO record results in a new document in the database. The ID (handle or DOI) is indexed, and for media and specimen records, we also index normalised versions of the media URL and the physical specimen ID, respectively. This allows the Handle API to retrieve the records quickly without needing the Handle of the object, ensuring that no media nor specimen is issued a duplicate handle. 
