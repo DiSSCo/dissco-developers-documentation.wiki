@@ -24,9 +24,15 @@ The processing layer consists of three interconnected processing services: the s
 
 ## Machine Annotation Services
 
-DiSSCo leverages independent Machine Annotation Services (MASs) to enrich OpenDS data. These MASs accept specimen or media data in OpenDS format and generate one or more annotations, also adhering to the OpenDS specification, which are linked to their respective targets via PID. This approach allows MASs to be completely decoupled from the rest of the architecture, resulting in additional flexibility. As such, this approach enables partner organisations to develop custom MASs.  
+DiSSCo leverages independent Machine Annotation Services (MASs) to enrich OpenDS data. 
+
+A Machine Annotation Service (MAS) is an automated service that annotates a target in DiSSCo. These services are scheduled by users on individual specimen or media in DiSSCo. What a MAS offers is broad. From sophisticated AI services to taxonomic services to linking to other infrastructures, MASs add value to natural science collections data in all sorts of ways.
+
+These MASs accept specimen or media data in OpenDS format and generate one or more annotations, also adhering to the OpenDS specification, which are linked to their respective targets via PID. This approach allows MASs to be completely decoupled from the rest of the architecture, resulting in additional flexibility. As such, this approach enables partner organisations to develop custom MASs.  
 
 MASs are triggered asynchronously by queued messages containing the OpenDS data to be enriched. This demand-driven deployment strategy optimizes resource utilization. Once an MAS processes a message and generates annotations, the results are pushed back to a queue for further processing by the annotation processing service. This asynchronous architecture ensures efficient resource allocation and scalability.
+
+More information on developing machine annotation services can be found on our [documentation page](https://dissco.github.io/mas-developers-documentation/)
 
 ## Orchestration Service
 
