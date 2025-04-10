@@ -1,11 +1,17 @@
-This wikipage is dedicated to a checklist for deploying a new release on Acceptance environment.
-The complexity of the release depends on the nature of it.
-When datamodels have changed the impact is bigger than when we only need to deploy a new latest version.
-Breaking datamodel changes impact is even bigger as we need to clear existing data.
-For Acceptance environment, we make the assumption that we can remove all data and start fresh with a new breaking release.
-We will re-ingest the data after the release has been finished.
+# Automatic Releases
 
-# _(Breaking release)_ Clean data from database/elastic/mongoDB
+When it is time to make a release from the Test environment to Acceptance, or Acceptance to Production, we need to:
+- update the relevant deployment files to point to the relevant image tags
+- create a GitHub release
+- compile changes into a release notes document
+- deploy yaml files to kubernetes. 
+
+This process can be automated using the release script in the [deployment repository](https://github.com/DiSSCo/dissco-core-deployment/tree/main/release). See README in that repository for more detailed information. 
+
+
+# Cleaning data from database/elastic/mongoDB in Test or Acceptance environments
+We do not want the Test/Acceptance environment growing unchecked. After a non-production environment has over 5 million items, it becomes time to clear it up to save costs. Afterwards, re-ingest key datasets. 
+
 Clean up relevant data from data storage layer.
 This could be in three places depending on the data, the database, elasticsearch index and/or mongoDB.
 Not all objects are stored in all three storage solutions.
