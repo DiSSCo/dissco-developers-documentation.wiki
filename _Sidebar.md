@@ -20,7 +20,7 @@ Navigation
   - [PID Lifecycle](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Digital-Specimen-PID-LifeCycle)
   - [FDO Types and Profiles](https://github.com/DiSSCo/dissco-developers-documentation/wiki/FDO-types-and-profiles)
 - Release Management
-  - [Managing Releases](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Managing-releases#cleaning-data-from-databaseelasticmongodb-in-test-or-acceptance-environments)
+  - [Managing Releases](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Managing-releases)
   - [Kubernetes Upgrade](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Kubernetes-upgrade)
   - [Domain Names](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Domain-names)
 - Information for Third Parties
