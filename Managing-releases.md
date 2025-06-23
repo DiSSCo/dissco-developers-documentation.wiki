@@ -84,3 +84,25 @@ A PR can be made so that others can review the changes.
 **_(Breaking release)_ Ingest data**
 When there were breaking changes in the release we might need to reingest the data.
 This ensures that all the data adheres to the new data model.
+
+# Evaluating the Acceptance Environment
+Changes in the acceptance environment must be tested before being pushed to production. The following are guidelines for thorough testing of the acceptance environment. 
+
+**Data Ingestion**
+1. Create a new source system through the orchestration service. 
+2. Run the new ingestion
+3. Run the ingestion again. The processing service should mark all new specimens as “equal” and make no changes
+ 
+**Machine Annotation Services**
+1. Create a new MAS in the orchestration service and update it.
+2. Schedule all MASs through the backend api. Make sure results are as expected
+3. Schedule a MAS through DiSSCover. 
+
+**DiSSCover Searching**
+1. Search using free text
+2. Search using regular filters
+3. Search using taxonomic filters
+4. Search using advanced ID search
+
+**Data Export**
+1. Schedule a data export. Ensure results are received via email and are publicly accessible. 
