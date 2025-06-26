@@ -1,10 +1,10 @@
-#Queues not syncing
-Issue:
+# Queues not syncing
+## Issue:
 Queues not syncing over all nodes.
 Indicated by the queue memebers just being one node.
 Node will not go offline because it is vital for the cluster (being the single node with the queue on it).
 
-Fix:
+## Fix:
 It looks like at initiation the cluster thought it was just one node.
 When these queues were added the other nodes might also not be online so it was the only node.
 We have to grow the members for the queue to fix this.
