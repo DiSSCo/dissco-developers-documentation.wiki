@@ -27,5 +27,6 @@ Navigation
   - [Information for MAS Developers](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Information-for-Machine-Annotation-Service-(MAS)-Developers)
 - Other
   - [Spider Publication DOIs](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Digital-Specimen-DOIs-for-Jeremy's-Spider-publication)
+  - [RabbitMQ Fix Guide](https://github.com/DiSSCo/dissco-developers-documentation/wiki/RabbitMQ-issues---fixes)
   - [Naming Convention](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Naming-convention-datamodel)
   - [Harmonisation assumptions](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Harmonisation-assumptions)
