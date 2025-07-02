@@ -1,6 +1,6 @@
 ## Update July 2, 2024
 
-The following specimens have been moved to the production DiSSCo environment.The relevant DOIs now direct to the specimens in the production environment. 
+The following specimens have been moved to the production DiSSCo environment. The relevant DOIs now direct to the specimens in the production environment.
 
 ## Background
 
