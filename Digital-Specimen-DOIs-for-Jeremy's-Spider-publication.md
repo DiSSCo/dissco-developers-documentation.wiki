@@ -1,3 +1,9 @@
+## Update July 2, 2024
+
+The following specimens have been moved to the production DiSSCo environment.The relevant DOIs now direct to the specimens in the production environment. 
+
+## Background
+
 For the BiCIKL project, we added 24 digital specimens manually to the acceptance environment (https://sandbox.dissco.tech) so that these can get a DOI and be cited with their Digital Specimen DOI in a publication made by Jeremy Miller. These represent spider specimens from Naturalis Biodversity Center and the Manchester Museum (University of Manchester).
 
 These digital specimens have been created based on this file:
