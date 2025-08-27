@@ -11,7 +11,7 @@ DiSSCo's Local Handle Server is deployed on an EC2 Server on AWS and links with 
 
 ## Translator Services
 
-The translation layer is the first step in the data ingestion process and the first point of entry into the DiSSCo infrastructure. This service retrieves data from various sources in a variety of data formats (Darwin, ABCD, local formats, etc.) with a variety of data exchange formats (RDF, XML, JSON, YAML, etc.) and architectures (REST, GraphQL, gRPC, etc.). This means that there will be a multitude of translators, not just one. The hope is that there will be a limited set of differences so that generic translators can be used. In addition to translating the data, the translator services should also be equipped to add messages to relevant data enrichment queues so that these processes can be triggered for processed OpenDS.
+The translation layer is the first step in the data ingestion process and the first point of entry into the DiSSCo infrastructure. This service retrieves data from various sources in a variety of data formats (Darwin, ABCD, local formats, etc.) with a variety of data exchange formats (RDF, XML, JSON, YAML, etc.) and architectures (REST, GraphQL, gRPC, etc.). This means that there will be a multitude of translators, not just one. The hope is that there will be a limited set of differences so that generic translators can be used. In addition to translating the data, the translator services should also be equipped to add messages to relevant machine annotation service queues so that these processes can be triggered for processed OpenDS.
 
 The main functions of the translator services are to connect to the DiSSCo Facility and retrieve/receive the data. Then translate the data to valid openDS and publish the Digital Specimen to a queue.
 
@@ -38,7 +38,7 @@ More information on developing machine annotation services can be found on our [
 
 The orchestration service is responsible for overseeing the pipelines for data ingestion. This service ensures that other services are be triggered and their process will be monitored. To enable persistent storage of state, a storage solution will be used.
 
-The orchestration frontend provides administrators with the ability to schedule translator and/or enrichment services. The orchestration backend is responsible for triggering the requested services. The orchestration service manages the following resources:
+The orchestration frontend provides administrators with the ability to schedule translator and/or machine annotation services. The orchestration backend is responsible for triggering the requested services. The orchestration service manages the following resources:
 
 * Data Mapping: A data mapping allows a system administrator to control how their data is translated into the OpenDS Specification. It allows clients to set default mappings (e.g. set all instances of `ods:OrganisationID` to the institutions ROR) and field mappings (mapping which fields in the source data should populate the OpenDS data). 
 * Source System: A source system is an endpoint from which specimen and media data can be harvested. Once a source system is registered, it is automatically re-ingested every 7 days. A user can also manually schedule an ingestion from the Orchestration Service. 
