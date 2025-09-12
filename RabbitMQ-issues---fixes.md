@@ -13,3 +13,32 @@ This can be done by going into the pod and run the following command:
 This will sync all queues and add this node to the queue if it is not already there.
 Do this for all nodes that are not in sync.
 That should fix the issue.
+
+# Memory alert issue
+## Issue:
+RabbitMQ pods not starting. Often there is something in the logs saying that the memory alert has been triggered.
+Most of the time the cluster still functions but is not healthy anymore.
+What we have seen happening in the case of multiple nodes failure that the rabbitMQ is alive but not processing messages (consumers/producers go silent).
+It is often when we have a couple of million messages on the queues.
+It looks like when the pod start, it spikes in memory and triggers the memory alert.
+Probably it starts with syncing and then runs into a higher memory and collapses before the sync has been completed.
+
+## Fix:
+The fix is to give the pods a bit higher memory until the cluster is healthy again and the highest load has passed (or DLQ issue is fixed).
+You can set a higher memory by adding resources and setting the vm_memory_high_watermark.absolute to match the new memory.
+```
+spec:
+  replicas: 3
+  resources:
+    requests:
+      memory: 4Gi
+    limits:
+      memory: 4Gi
+```
+With:
+```
+    additionalConfig: |
+      vm_memory_high_watermark.absolute = 4Gi
+```
+This should help the new node to have some space to start and sync.
+When all nodes look healthy and happy, you can decrease the memory again by setting it back to its original parameters.
