@@ -25,6 +25,8 @@ Navigation
   - [Domain Names](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Domain-names)
 - Information for Third Parties
   - [Information for MAS Developers](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Information-for-Machine-Annotation-Service-(MAS)-Developers)
+- Releases
+  - [v1.2.0](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Release-v1.2.0)
 - Other
   - [Spider Publication DOIs](https://github.com/DiSSCo/dissco-developers-documentation/wiki/Digital-Specimen-DOIs-for-Jeremy's-Spider-publication)
   - [RabbitMQ Fix Guide](https://github.com/DiSSCo/dissco-developers-documentation/wiki/RabbitMQ-issues---fixes)
