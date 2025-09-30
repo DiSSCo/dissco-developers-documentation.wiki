@@ -1,3 +1,11 @@
+# Updating the rabbitMQ resources
+See: 
+https://www.rabbitmq.com/kubernetes/operator/install-operator]
+The resources for the operator can be copied into the repo from:
+https://github.com/rabbitmq/cluster-operator/releases/latest/download/cluster-operator.yml
+And for the topology operator:
+https://github.com/rabbitmq/messaging-topology-operator/releases/latest/download/messaging-topology-operator-with-certmanager.yaml
+
 # Queues not syncing
 ## Issue:
 Queues not syncing over all nodes.
