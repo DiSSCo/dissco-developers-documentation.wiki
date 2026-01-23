@@ -72,11 +72,18 @@ When creating a new branch to work on a user story, we make use of standard nami
 Example: feature/{brief description}
 
 **bug**: The bug naming convention indicates a branch that is being used to resolve a bug inside developed code. A file name can be used when a bug is not relevant to an user story anymore.
-Example: bug/{brief description} or bug/{file_name}
+Example: bug-fix/{brief description} or bug-fix/{file_name}
 
 **hotfix**: We use “hotfix” to designate a short-lived branch for small PRs. (The difference between a feature and hotfix is somewhat subjective.)
 Example: hotfix/{version 0.1}
 
+### Important: Linking to Jira
+The suffix of the branch name should have the relevant jira ticket id. E.g.
+Example: 
+`bug-fix/fix-memory-usage-DD-408`
+`feature/add-annotation-logic-DD-782`
+
+**Bidirectional linking**: The PR should have a link to the Jira ticket in the description, and the jira ticket should be updated with a link to the PR in a comment. 
 
 ## Creating a Pull Request
 
