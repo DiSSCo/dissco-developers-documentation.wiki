@@ -28,7 +28,7 @@ The IP range DiSSCo uses are:
 All other ranges are free to deploy other resources on.
 
 ## Egress IP's (for whitelisting on external infrastructures)
-- Producation `18.132.0.211`
+- Production `18.132.0.211`
 - Acceptance `18.133.68.247`
 - Development `13.41.96.82`
 
