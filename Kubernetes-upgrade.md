@@ -33,6 +33,7 @@ Check for any error messages with
 `kubectl logs -n karpenter {pod-name} | grep 'ERROR'`
 ### EBS Controller
 We do the same for the ebs controller, we need to check both.
+`kubectl logs -n kube-system {pod-name}`
 If the logs are quiet, everything is good, if you see some error messages or issues with the authentication it indicates and issue with the EBS addon.
 
 Just for safety purposes you can check the DiSSCover website and orchestration website and check the logs of the applications. However, as all application are running this should be ok as we didn't make any application level changes. In addition to checking DiSSCover we can schedule a data-export and/or a translator job to check that functionality.
