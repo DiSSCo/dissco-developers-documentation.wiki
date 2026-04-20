@@ -26,7 +26,7 @@ For smoke test make sure the nodes are all healthy and back up:
 ### Pods
 Then check all pods:
 `kubectl get pod -A`
-Check if all usual subjects are running. If there are failed data-export-jobs those are not an issue. But if rabbitMQ or elastic or any pod in the kube-system namespace has issues getting back up this is an issue.
+Check if all usual subjects are running. If there are failed data-export-jobs those are not an issue. But if rabbitMQ or elastic or any pod in the kube-system namespace has issues getting back up this is an issue. Just to make sure the metric server is working you can run `kubectl top pod -A` to see all usage of the applications.
 ### Karpenter
 Check if Karpenter is happy. You will need to check both pods as only one is the leader.
 Check for any error messages with 
